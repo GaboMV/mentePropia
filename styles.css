@@ -1267,11 +1267,11 @@ img { max-width: 100%; display: block; }
     color: #000;
 }
 
-/* Global footer overrides with generous margin so it is never glued */
+/* Global footer pinned flush to bottom edge with zero bottom gap */
 .footer-global {
-    margin-top: 65px !important;
-    margin-bottom: 25px !important;
-    border-radius: 4px;
+    margin-top: 60px !important;
+    margin-bottom: 0 !important;
+    border-radius: 0;
 }
 
 /* Fix footer to bottom v2 */
