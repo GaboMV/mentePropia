@@ -113,8 +113,8 @@ img { max-width: 100%; display: block; }
     position: relative;
     display: inline-flex;
     align-items: center;
-    width: 170px;
-    height: 38px;
+    width: 235px;
+    height: 52px;
     overflow: hidden;
     flex-shrink: 0;
 }
@@ -128,13 +128,13 @@ img { max-width: 100%; display: block; }
     transition: opacity 0.25s ease;
 }
 .brand-logo-dark {
-    width: 224px;
-    height: 224px;
+    width: 315px;
+    height: 315px;
     opacity: 1;
 }
 .brand-logo-light {
-    width: 293px;
-    height: 293px;
+    width: 412px;
+    height: 412px;
     opacity: 0;
 }
 .navbar.navbar-home .brand-logo-dark {
@@ -158,8 +158,8 @@ img { max-width: 100%; display: block; }
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 30px;
-    height: 26px;
+    width: 20px;
+    height: 18px;
     padding: 0;
     overflow: hidden;
     flex-shrink: 0;
@@ -173,14 +173,14 @@ img { max-width: 100%; display: block; }
     transition: opacity 0.25s ease;
 }
 .nav-aa-dark {
-    width: 61px;
-    height: 61px;
+    width: 35px;
+    height: 35px;
     transform: translate(-49.4%, -39.4%);
     opacity: 1;
 }
 .nav-aa-light {
-    width: 80px;
-    height: 80px;
+    width: 46px;
+    height: 46px;
     transform: translate(-49.5%, -41.9%);
     opacity: 0;
 }
@@ -201,16 +201,16 @@ img { max-width: 100%; display: block; }
 
 @media (max-width: 768px) {
     .logo.brand-logo {
-        width: 144px;
-        height: 32px;
+        width: 184px;
+        height: 42px;
     }
     .brand-logo-dark {
-        width: 190px;
-        height: 190px;
-    }
-    .brand-logo-light {
         width: 248px;
         height: 248px;
+    }
+    .brand-logo-light {
+        width: 325px;
+        height: 325px;
     }
 }
 
@@ -1785,16 +1785,16 @@ main, .page-content { flex: 1 0 auto; }
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 42px;
-    height: 36px;
+    width: 28px;
+    height: 24px;
     overflow: hidden;
 }
 .mobile-aa-img {
     position: absolute;
     left: 50%;
     top: 50%;
-    width: 88px;
-    height: 88px;
+    width: 54px;
+    height: 54px;
     transform: translate(-49.4%, -39.4%);
     max-width: none !important;
     pointer-events: none;
