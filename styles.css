@@ -867,6 +867,34 @@ img { max-width: 100%; display: block; }
     }
 }
 
+.trayectoria-stats-brand-wrap {
+    position: relative;
+    width: 340px;
+    max-width: 82vw;
+    height: 74px;
+    overflow: hidden;
+}
+.trayectoria-stats-brand-img {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 608px;
+    height: 608px;
+    transform: translate(-50%, -50%);
+    max-width: none !important;
+    pointer-events: none;
+}
+@media (max-width: 560px) {
+    .trayectoria-stats-brand-wrap {
+        width: 240px;
+        height: 52px;
+    }
+    .trayectoria-stats-brand-img {
+        width: 430px;
+        height: 430px;
+    }
+}
+
 .sommet-logo p {
     font-family: var(--font-heading, 'Montserrat', sans-serif);
     font-size: clamp(0.95rem, 2vw, 1.22rem);
