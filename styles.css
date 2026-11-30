@@ -108,6 +108,112 @@ img { max-width: 100%; display: block; }
 .logo strong { font-weight: 700; }
 .logo:hover { opacity: 0.88; }
 
+/* Brand image logo in navbar (a3 black default / aa4 white on dark hover or home) */
+.logo.brand-logo {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    width: 170px;
+    height: 38px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+.brand-logo-img {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    max-width: none !important;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+}
+.brand-logo-dark {
+    width: 224px;
+    height: 224px;
+    opacity: 1;
+}
+.brand-logo-light {
+    width: 293px;
+    height: 293px;
+    opacity: 0;
+}
+.navbar.navbar-home .brand-logo-dark {
+    opacity: 0;
+}
+.navbar.navbar-home .brand-logo-light {
+    opacity: 1;
+}
+@media (hover: hover) and (min-width: 769px) {
+    .navbar:hover .brand-logo-dark {
+        opacity: 0 !important;
+    }
+    .navbar:hover .brand-logo-light {
+        opacity: 1 !important;
+    }
+}
+
+/* Navbar AA icon link (a2 black default / aa3 white on dark hover or home) */
+.nav-links > a.nav-aa-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 26px;
+    padding: 0;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+.nav-aa-img {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    max-width: none !important;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+}
+.nav-aa-dark {
+    width: 61px;
+    height: 61px;
+    transform: translate(-49.4%, -39.4%);
+    opacity: 1;
+}
+.nav-aa-light {
+    width: 80px;
+    height: 80px;
+    transform: translate(-49.5%, -41.9%);
+    opacity: 0;
+}
+.navbar.navbar-home .nav-aa-dark {
+    opacity: 0;
+}
+.navbar.navbar-home .nav-aa-light {
+    opacity: 1;
+}
+@media (hover: hover) and (min-width: 769px) {
+    .navbar:hover .nav-aa-dark {
+        opacity: 0 !important;
+    }
+    .navbar:hover .nav-aa-light {
+        opacity: 1 !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .logo.brand-logo {
+        width: 144px;
+        height: 32px;
+    }
+    .brand-logo-dark {
+        width: 190px;
+        height: 190px;
+    }
+    .brand-logo-light {
+        width: 248px;
+        height: 248px;
+    }
+}
+
 /* Elements pushed all the way to the far right with compact, clean spacing */
 .nav-right-cluster {
     display: flex !important;
@@ -650,6 +756,35 @@ img { max-width: 100%; display: block; }
 .footer-bar { display: flex; justify-content: space-between; align-items: center; }
 .footer-socials { display: flex; gap: 10px; }
 
+.footer-logo-wrap {
+    position: relative;
+    display: inline-block;
+    width: 96px;
+    height: 76px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+.footer-logo-img {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 168px;
+    height: 168px;
+    transform: translate(-50%, -50%);
+    max-width: none !important;
+    pointer-events: none;
+}
+@media (max-width: 768px) {
+    .footer-logo-wrap {
+        width: 80px;
+        height: 64px;
+    }
+    .footer-logo-img {
+        width: 140px;
+        height: 140px;
+    }
+}
+
 /* ===== MP SECTION ===== */
 .mp-container { display: flex; justify-content: space-between; align-items: flex-start; gap: 40px; }
 .mp-content { flex: 1; }
@@ -701,6 +836,35 @@ img { max-width: 100%; display: block; }
     letter-spacing: 0.08em;
     margin-right: 0.12em;
     color: #000000;
+}
+
+.trayectoria-brand-wrap {
+    position: relative;
+    width: 440px;
+    max-width: 88vw;
+    height: 96px;
+    margin: 0 auto 14px;
+    overflow: hidden;
+}
+.trayectoria-brand-img {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 590px;
+    height: 590px;
+    transform: translate(-50%, -50%);
+    max-width: none !important;
+    pointer-events: none;
+}
+@media (max-width: 560px) {
+    .trayectoria-brand-wrap {
+        width: 300px;
+        height: 68px;
+    }
+    .trayectoria-brand-img {
+        width: 405px;
+        height: 405px;
+    }
 }
 
 .sommet-logo p {
@@ -1587,6 +1751,25 @@ main, .page-content { flex: 1 0 auto; }
 .overlay-menu-links a:hover {
     color: #888888;
     transform: scale(1.05);
+}
+.overlay-menu-links a.mobile-aa-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 36px;
+    overflow: hidden;
+}
+.mobile-aa-img {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 88px;
+    height: 88px;
+    transform: translate(-49.4%, -39.4%);
+    max-width: none !important;
+    pointer-events: none;
 }
 
 /* ===== DYNAMIC STAGE DETAIL SECTION (IN-PAGE GALLERY & FICHA TÉCNICA) ===== */
