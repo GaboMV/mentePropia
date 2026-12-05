@@ -108,7 +108,7 @@ img { max-width: 100%; display: block; }
 .logo strong { font-weight: 700; }
 .logo:hover { opacity: 0.88; }
 
-/* Brand image logo in navbar (a2 black default / aa3 white on dark hover or home) */
+/* Brand image logo in navbar (home: aa3 icon only; internal pages: icon + wordmark side by side) */
 .logo.brand-logo {
     position: relative;
     display: inline-flex;
@@ -116,6 +116,28 @@ img { max-width: 100%; display: block; }
     justify-content: center;
     width: 56px;
     height: 46px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+.logo.brand-logo-combo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+.brand-combo-icon {
+    position: relative;
+    display: inline-block;
+    width: 44px;
+    height: 36px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+.brand-combo-text {
+    position: relative;
+    display: inline-block;
+    width: 165px;
+    height: 38px;
     overflow: hidden;
     flex-shrink: 0;
 }
@@ -127,16 +149,40 @@ img { max-width: 100%; display: block; }
     pointer-events: none;
     transition: opacity 0.25s ease;
 }
-.brand-logo-dark {
+.logo.brand-logo .brand-logo-dark {
     width: 118px;
     height: 118px;
     transform: translate(-49.4%, -39.4%);
     opacity: 1;
 }
-.brand-logo-light {
+.logo.brand-logo .brand-logo-light {
     width: 155px;
     height: 155px;
     transform: translate(-49.5%, -41.9%);
+    opacity: 0;
+}
+.brand-combo-icon .brand-logo-dark {
+    width: 92px;
+    height: 92px;
+    transform: translate(-49.4%, -39.4%);
+    opacity: 1;
+}
+.brand-combo-icon .brand-logo-light {
+    width: 120px;
+    height: 120px;
+    transform: translate(-49.5%, -41.9%);
+    opacity: 0;
+}
+.brand-combo-text .brand-logo-dark {
+    width: 222px;
+    height: 222px;
+    transform: translate(-50%, -50%);
+    opacity: 1;
+}
+.brand-combo-text .brand-logo-light {
+    width: 290px;
+    height: 290px;
+    transform: translate(-50%, -50%);
     opacity: 0;
 }
 .navbar.navbar-home .brand-logo-dark {
@@ -206,13 +252,40 @@ img { max-width: 100%; display: block; }
         width: 46px;
         height: 38px;
     }
-    .brand-logo-dark {
+    .logo.brand-logo .brand-logo-dark {
         width: 98px;
         height: 98px;
     }
-    .brand-logo-light {
+    .logo.brand-logo .brand-logo-light {
         width: 128px;
         height: 128px;
+    }
+    .logo.brand-logo-combo {
+        gap: 6px;
+    }
+    .brand-combo-icon {
+        width: 34px;
+        height: 28px;
+    }
+    .brand-combo-icon .brand-logo-dark {
+        width: 72px;
+        height: 72px;
+    }
+    .brand-combo-icon .brand-logo-light {
+        width: 94px;
+        height: 94px;
+    }
+    .brand-combo-text {
+        width: 128px;
+        height: 30px;
+    }
+    .brand-combo-text .brand-logo-dark {
+        width: 172px;
+        height: 172px;
+    }
+    .brand-combo-text .brand-logo-light {
+        width: 225px;
+        height: 225px;
     }
 }
 
