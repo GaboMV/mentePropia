@@ -108,13 +108,14 @@ img { max-width: 100%; display: block; }
 .logo strong { font-weight: 700; }
 .logo:hover { opacity: 0.88; }
 
-/* Brand image logo in navbar (a3 black default / aa4 white on dark hover or home) */
+/* Brand image logo in navbar (a2 black default / aa3 white on dark hover or home) */
 .logo.brand-logo {
     position: relative;
     display: inline-flex;
     align-items: center;
-    width: 235px;
-    height: 52px;
+    justify-content: center;
+    width: 56px;
+    height: 46px;
     overflow: hidden;
     flex-shrink: 0;
 }
@@ -122,19 +123,20 @@ img { max-width: 100%; display: block; }
     position: absolute;
     left: 50%;
     top: 50%;
-    transform: translate(-50%, -50%);
     max-width: none !important;
     pointer-events: none;
     transition: opacity 0.25s ease;
 }
 .brand-logo-dark {
-    width: 315px;
-    height: 315px;
+    width: 118px;
+    height: 118px;
+    transform: translate(-49.4%, -39.4%);
     opacity: 1;
 }
 .brand-logo-light {
-    width: 412px;
-    height: 412px;
+    width: 155px;
+    height: 155px;
+    transform: translate(-49.5%, -41.9%);
     opacity: 0;
 }
 .navbar.navbar-home .brand-logo-dark {
@@ -201,16 +203,16 @@ img { max-width: 100%; display: block; }
 
 @media (max-width: 768px) {
     .logo.brand-logo {
-        width: 184px;
-        height: 42px;
+        width: 46px;
+        height: 38px;
     }
     .brand-logo-dark {
-        width: 248px;
-        height: 248px;
+        width: 98px;
+        height: 98px;
     }
     .brand-logo-light {
-        width: 325px;
-        height: 325px;
+        width: 128px;
+        height: 128px;
     }
 }
 
