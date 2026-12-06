@@ -3194,3 +3194,664 @@ main, .page-content { flex: 1 0 auto; }
     opacity: 0.8;
 }
 
+/* ==========================================================================
+   SECCIÓN OBRAS: LISTADO ESTILO REVISTA + DIARIO DE OBRA FORMATO LIBRO
+   ========================================================================== */
+.obras-masthead {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 56px;
+}
+.obras-kicker {
+    display: inline-block;
+    font-family: var(--font-heading, 'Montserrat', sans-serif);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: #888888;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+.obras-masthead .section-heading {
+    font-size: clamp(1.8rem, 3vw, 2.3rem);
+    letter-spacing: 3px;
+    margin-bottom: 14px;
+}
+.obras-lead {
+    font-family: var(--font-body, 'Inter', sans-serif);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: #555555;
+    margin: 0;
+}
+
+/* Editorial Magazine List */
+.obras-magazine-list {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+}
+.obra-magazine-card {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 40px;
+    align-items: center;
+    padding: 28px;
+    background: #FAFAFA;
+    border: 1px solid #EAEAEA;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.3s ease;
+}
+.obra-magazine-card:nth-child(even) {
+    grid-template-columns: 1fr 1.25fr;
+}
+.obra-magazine-card:nth-child(even) .obra-mag-media {
+    order: 2;
+}
+.obra-magazine-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.08);
+    border-color: #D2D2D2;
+}
+.obra-mag-media {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    border-radius: 4px;
+    overflow: hidden;
+    background: #1A1A1A;
+}
+.obra-mag-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(100%);
+    transition: filter 0.55s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.obra-magazine-card:hover .obra-mag-media img {
+    filter: grayscale(0%);
+    transform: scale(1.04);
+}
+.obra-mag-issue {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    padding: 4px 10px;
+    background: rgba(17, 17, 17, 0.78);
+    color: #FFFFFF;
+    font-family: var(--font-heading, 'Montserrat', sans-serif);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    border-radius: 2px;
+}
+.obra-mag-body {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    text-align: left;
+}
+.obra-mag-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+.obra-mag-location {
+    font-family: var(--font-heading, 'Montserrat', sans-serif);
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    color: #777777;
+    text-transform: uppercase;
+}
+.obra-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-family: var(--font-heading, 'Montserrat', sans-serif);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+.obra-status-pill.is-done {
+    background: #111111;
+    color: #FFFFFF;
+}
+.obra-status-pill.is-progress {
+    background: #FFFFFF;
+    color: #222222;
+    border: 1px solid #BDBDBD;
+}
+.obra-mag-title {
+    font-family: var(--font-heading, 'Montserrat', sans-serif);
+    font-size: clamp(1.35rem, 2.2vw, 1.8rem);
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #111111;
+    margin: 0;
+    text-transform: uppercase;
+}
+.obra-mag-desc {
+    font-family: var(--font-body, 'Inter', sans-serif);
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: #4D4D4D;
+    margin: 0;
+}
+.obra-mag-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 10px;
+    border-top: 1px solid #E5E5E5;
+    margin-top: 4px;
+}
+.obra-mag-cta {
+    font-family: var(--font-heading, 'Montserrat', sans-serif);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: #111111;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: gap 0.25s ease;
+}
+.obra-magazine-card:hover .obra-mag-cta {
+    gap: 13px;
+}
+.obra-mag-phase-mini {
+    font-family: var(--font-heading, 'Montserrat', sans-serif);
+    font-size: 0.72rem;
+    color: #777777;
+    letter-spacing: 0.8px;
+}
+
+/* Open-Book Journal Modal */
+.obra-book-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(16, 16, 16, 0.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    z-index: 10070;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    overscroll-behavior: contain;
+}
+.obra-book-modal.active {
+    display: flex;
+    opacity: 1;
+}
+.obra-book-shell {
+    width: 100%;
+    max-width: 1180px;
+    max-height: 94vh;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+.obra-book-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    color: #FFFFFF;
+}
+.obra-book-topbar-meta {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+.obra-book-kicker {
+    font-family: var(--font-heading, 'Montserrat', sans-serif);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.65);
+}
+.obra-book-title {
+    font-family: var(--font-heading, 'Montserrat', sans-serif);
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin: 0;
+    color: #FFFFFF;
+}
+.obra-book-close {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #FFFFFF;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease, transform 0.2s ease;
+    flex-shrink: 0;
+}
+.obra-book-close:hover {
+    background: rgba(255, 255, 255, 0.22);
+    transform: rotate(90deg);
+}
+
+.obra-book-viewport {
+    perspective: 1800px;
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+}
+.obra-book-spread {
+    position: relative;
+    width: 100%;
+    min-height: 520px;
+    max-height: calc(94vh - 130px);
+    background: #FCFBF9;
+    color: #222222;
+    border-radius: 6px;
+    box-shadow: 0 28px 60px rgba(0, 0, 0, 0.55);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+    transform-origin: center center;
+    transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.26s ease;
+}
+.obra-book-spread.turning-next {
+    transform: rotateY(-4deg) scale(0.985);
+    opacity: 0.55;
+}
+.obra-book-spread.turning-prev {
+    transform: rotateY(4deg) scale(0.985);
+    opacity: 0.55;
+}
+.book-spine-shadow {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 34px;
+    transform: translateX(-50%);
+    background: linear-gradient(to right, transparent, rgba(0, 0, 0, 0.08) 48%, rgba(0, 0, 0, 0.14) 50%, rgba(0, 0, 0, 0.07) 52%, transparent);
+    pointer-events: none;
+    z-index: 3;
+}
+
+.book-page {
+    padding: 32px 36px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+.book-page-left {
+    background: #F4F3F0;
+    border-right: 1px solid rgba(0, 0, 0, 0.06);
+    justify-content: center;
+    gap: 12px;
+}
+.book-page-right {
+    background: #FCFBF9;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.book-main-photo {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 4px;
+    overflow: hidden;
+    background: #E4E4E4;
+}
+.book-main-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.book-photo-thumbs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+.book-photo-thumb {
+    aspect-ratio: 16 / 10;
+    border-radius: 3px;
+    overflow: hidden;
+    cursor: pointer;
+    border: 2px solid transparent;
+    opacity: 0.7;
+    transition: opacity 0.2s ease, border-color 0.2s ease;
+}
+.book-photo-thumb.active,
+.book-photo-thumb:hover {
+    opacity: 1;
+    border-color: #111111;
+}
+.book-photo-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Right Page Header: Date + Progress Logo Emblem */
+.book-entry-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #E5E3DE;
+}
+.book-entry-date-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.book-entry-label {
+    font-family: var(--font-heading, 'Montserrat', sans-serif);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #888888;
+    text-transform: uppercase;
+}
+.book-entry-date {
+    font-family: var(--font-heading, 'Montserrat', sans-serif);
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #111111;
+}
+
+/* Emblem Progress Logo (ARQELA a2.png + SVG Progress Ring) */
+.obra-progress-emblem {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+.emblem-ring-wrap {
+    position: relative;
+    width: 62px;
+    height: 62px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.emblem-ring-svg {
+    width: 62px;
+    height: 62px;
+    transform: rotate(-90deg);
+}
+.emblem-ring-bg {
+    fill: none;
+    stroke: #E4E2DD;
+    stroke-width: 3.5;
+}
+.emblem-ring-fill {
+    fill: none;
+    stroke: #111111;
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.emblem-logo-box {
+    position: absolute;
+    width: 24px;
+    height: 20px;
+    overflow: hidden;
+}
+.emblem-logo-img {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 52px;
+    height: 52px;
+    transform: translate(-49.4%, -39.4%);
+    max-width: none !important;
+    pointer-events: none;
+}
+.emblem-pct-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+.emblem-pct-num {
+    font-family: var(--font-heading, 'Montserrat', sans-serif);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #111111;
+    line-height: 1.1;
+}
+.emblem-pct-sub {
+    font-family: var(--font-heading, 'Montserrat', sans-serif);
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: #777777;
+    text-transform: uppercase;
+}
+
+.book-entry-body {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+    padding: 8px 0;
+}
+.book-phase-kicker {
+    font-family: var(--font-heading, 'Montserrat', sans-serif);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #666666;
+    text-transform: uppercase;
+}
+.book-phase-title {
+    font-family: var(--font-heading, 'Montserrat', sans-serif);
+    font-size: clamp(1.25rem, 2vw, 1.65rem);
+    font-weight: 700;
+    color: #111111;
+    margin: 0;
+    line-height: 1.25;
+}
+.book-phase-desc {
+    font-family: var(--font-body, 'Inter', sans-serif);
+    font-size: 0.94rem;
+    line-height: 1.75;
+    color: #3D3D3D;
+    margin: 0;
+}
+
+.book-entry-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 14px;
+    border-top: 1px solid #E5E3DE;
+    font-family: var(--font-heading, 'Montserrat', sans-serif);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    color: #888888;
+    text-transform: uppercase;
+}
+
+/* "Continuará..." Clean Editorial Page */
+.book-continuara-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    height: 100%;
+    padding: 24px;
+    gap: 18px;
+}
+.book-continuara-roadmap {
+    width: 100%;
+    max-width: 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-align: left;
+}
+.roadmap-step {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-family: var(--font-heading, 'Montserrat', sans-serif);
+    font-size: 0.74rem;
+    font-weight: 600;
+    background: #FFFFFF;
+    border: 1px solid #E5E3DE;
+    color: #222222;
+}
+.roadmap-step.is-pending {
+    opacity: 0.48;
+    border-style: dashed;
+}
+.book-continuara-right {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 16px;
+    padding: 20px;
+}
+.book-continuara-title {
+    font-family: var(--font-heading, 'Montserrat', sans-serif);
+    font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+    font-weight: 300;
+    letter-spacing: 4px;
+    color: #111111;
+    margin: 0;
+}
+.book-continuara-sub {
+    font-family: var(--font-body, 'Inter', sans-serif);
+    font-size: 0.92rem;
+    color: #666666;
+    max-width: 340px;
+    line-height: 1.65;
+    margin: 0;
+}
+
+/* Book Controls */
+.obra-book-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+}
+.book-nav-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    color: #FFFFFF;
+    font-family: var(--font-heading, 'Montserrat', sans-serif);
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s ease, opacity 0.2s ease;
+    outline: none;
+}
+.book-nav-btn:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.25);
+}
+.book-nav-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+.book-pagination {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+.book-page-dot {
+    min-width: 32px;
+    height: 32px;
+    padding: 0 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: rgba(255, 255, 255, 0.78);
+    font-family: var(--font-heading, 'Montserrat', sans-serif);
+    font-size: 0.72rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.book-page-dot.active {
+    background: #FFFFFF;
+    color: #111111;
+    border-color: #FFFFFF;
+}
+
+@media (max-width: 900px) {
+    .obra-magazine-card,
+    .obra-magazine-card:nth-child(even) {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 18px;
+    }
+    .obra-magazine-card:nth-child(even) .obra-mag-media {
+        order: 0;
+    }
+    .obra-book-spread {
+        grid-template-columns: 1fr;
+        max-height: calc(94vh - 135px);
+        overflow-y: auto;
+        min-height: 0;
+    }
+    .book-spine-shadow {
+        display: none;
+    }
+    .book-page {
+        padding: 20px;
+        overflow-y: visible;
+    }
+    .book-page-left {
+        border-right: none;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    }
+}
+@media (max-width: 560px) {
+    .obra-book-modal {
+        padding: 10px;
+    }
+    .book-nav-btn span {
+        display: none;
+    }
+    .book-nav-btn {
+        padding: 10px 14px;
+    }
+}
+

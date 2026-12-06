@@ -1213,3 +1213,425 @@ function initStageDetailSection() {
     selectStage(initialStage, !!window.location.hash);
 }
 document.addEventListener('DOMContentLoaded', initStageDetailSection);
+
+// ==========================================================================
+// 8. SECCIÓN OBRAS: LISTADO ESTILO REVISTA + DIARIO DE OBRA FORMATO LIBRO
+// ==========================================================================
+// Fases estándar del modelo de datos:
+// 1) 'obra-gruesa-1' -> Obra gruesa - Subfase 1 (25%)
+// 2) 'obra-gruesa-2' -> Obra gruesa - Subfase 2 (50%)
+// 3) 'obra-fina'     -> Obra fina (75%)
+// 4) 'conclusion'    -> Conclusión / Fase final (100%)
+const OBRAS_PHASES_META = [
+    { key: 'obra-gruesa-1', label: 'Obra gruesa · Subfase 1', pct: 25 },
+    { key: 'obra-gruesa-2', label: 'Obra gruesa · Subfase 2', pct: 50 },
+    { key: 'obra-fina', label: 'Obra fina', pct: 75 },
+    { key: 'conclusion', label: 'Conclusión · Fase final', pct: 100 }
+];
+
+// Datos mock bien estructurados (reemplazables fácilmente por datos reales / API)
+const OBRAS_DATA = [
+    {
+        id: 'zdenka',
+        issue: 'NO. 01',
+        nombre: 'Zdenka',
+        ubicacion: 'La Paz, Bolivia · 2025',
+        imagenPrincipal: 'assets/PROJECT1.png',
+        descripcionBreve: 'Edificio residencial contemporáneo concebido desde la precisión estructural, terrazas habitables y acabados cálidos adaptados a la altura paceña.',
+        estadoActual: 'Concluida · 100%',
+        completada: true,
+        fases: [
+            {
+                key: 'obra-gruesa-1',
+                fecha: '12 de Febrero, 2024',
+                titulo: 'Cimentación, Excavación y Muros de Contención',
+                descripcion: 'Movimiento de tierras, estabilización de talud y vaciado de zapatas armadas. Se completó la estructura subterránea y el arranque de columnas portantes según cálculo sísmico.',
+                fotos: ['assets/PROJECT1.png', 'assets/fondo.jpg']
+            },
+            {
+                key: 'obra-gruesa-2',
+                fecha: '28 de Junio, 2024',
+                titulo: 'Estructura Portante, Losas y Cerramientos',
+                descripcion: 'Ejecución de losas alivianadas en todos los niveles superiores, tabiquería de ladrillo y conformación de los voladizos frontales que definen la fachada.',
+                fotos: ['assets/PROJECT2.png', 'assets/PROJECT1.png']
+            },
+            {
+                key: 'obra-fina',
+                fecha: '19 de Noviembre, 2024',
+                titulo: 'Revestimientos, Carpintería y Acabados Interiores',
+                descripcion: 'Instalación de carpintería metálica termopanel, pisos de madera de ingeniería, revestimientos pétreos en baños y mobiliario de cocina integrado.',
+                fotos: ['assets/ESDENKA/4.jpg', 'assets/ESDENKA/7.jpg', 'assets/ESDENKA/9.jpg']
+            },
+            {
+                key: 'conclusion',
+                fecha: '15 de Marzo, 2025',
+                titulo: 'Entrega Final y Puesta en Valor',
+                descripcion: 'Pruebas finales de iluminación arquitectónica, paisajismo en terraza social y recepción definitiva de obra con el 100% de especificaciones aprobadas.',
+                fotos: ['assets/PROJECT1.png', 'assets/ESDENKA/3.jpg', 'assets/ESDENKA/12.jpg']
+            }
+        ]
+    },
+    {
+        id: 'residencia-altavista',
+        issue: 'NO. 02',
+        nombre: 'Residencia Altavista',
+        ubicacion: 'Cochabamba, Bolivia · En curso',
+        imagenPrincipal: 'assets/PROJECT2.png',
+        descripcionBreve: 'Vivienda unifamiliar escalonada con patios bioclimáticos y celosías de hormigón visto en proceso activo de construcción.',
+        estadoActual: 'En ejecución · 50%',
+        completada: false,
+        fases: [
+            {
+                key: 'obra-gruesa-1',
+                fecha: '14 de Agosto, 2025',
+                titulo: 'Replanteo Topográfico y Fundaciones',
+                descripcion: 'Nivelación escalonada respetando la pendiente natural del terreno, excavación de zanjas de cimentación y armado de vigas de equilibrio.',
+                fotos: ['assets/fondo.jpg', 'assets/PROJECT2.png']
+            },
+            {
+                key: 'obra-gruesa-2',
+                fecha: '04 de Noviembre, 2025',
+                titulo: 'Levantamiento de Muros y Losa de Cubierta',
+                descripcion: 'Encofrado y vaciado de la losa principal en doble altura junto con los muros estructurales del bloque social.',
+                fotos: ['assets/PROJECT2.png', 'assets/PROJECT1.png']
+            }
+        ]
+    },
+    {
+        id: 'mirador-sur',
+        issue: 'NO. 03',
+        nombre: 'Edificio Mirador Sur',
+        ubicacion: 'La Paz, Bolivia · En curso',
+        imagenPrincipal: 'assets/fondo.jpg',
+        descripcionBreve: 'Torre mixta de departamentos y galería comercial enfocada en eficiencia térmica e integración urbana.',
+        estadoActual: 'En ejecución · 75%',
+        completada: false,
+        fases: [
+            {
+                key: 'obra-gruesa-1',
+                fecha: '09 de Enero, 2025',
+                titulo: 'Subestructura y Núcleo de Circulación',
+                descripcion: 'Excavación profunda de subsuelo de parqueos y hormigonado del núcleo rígido de ascensores.',
+                fotos: ['assets/fondo.jpg', 'assets/PROJECT1.png']
+            },
+            {
+                key: 'obra-gruesa-2',
+                fecha: '22 de Mayo, 2025',
+                titulo: 'Estructura Completa y Fachada Bruta',
+                descripcion: 'Conclusión de la obra gruesa en los 9 niveles y trazado de ductos principales de instalaciones.',
+                fotos: ['assets/PROJECT2.png', 'assets/fondo.jpg']
+            },
+            {
+                key: 'obra-fina',
+                fecha: '18 de Octubre, 2025',
+                titulo: 'Fachada Acristalada y Terminaciones',
+                descripcion: 'Colocación de perfilería negra de piso a techo, revoques interiores y preparación de áreas sociales.',
+                fotos: ['assets/ESDENKA/5.jpg', 'assets/ESDENKA/6.jpg']
+            }
+        ]
+    }
+];
+
+function initObrasJournal() {
+    const listEl = document.getElementById('obrasMagazineList');
+    const modalEl = document.getElementById('obraBookModal');
+    if (!listEl || !modalEl) return;
+
+    const spreadEl = document.getElementById('obraBookSpread');
+    const pageLeftEl = document.getElementById('bookPageLeft');
+    const pageRightEl = document.getElementById('bookPageRight');
+    const bookTitleEl = document.getElementById('bookObraTitle');
+    const bookStatusEl = document.getElementById('bookObraStatus');
+    const paginationEl = document.getElementById('bookPagination');
+    const prevBtn = document.getElementById('bookPrevBtn');
+    const nextBtn = document.getElementById('bookNextBtn');
+    const closeBtn = document.getElementById('obraBookClose');
+
+    let currentObra = null;
+    let currentPages = [];
+    let currentPageIdx = 0;
+    let touchStartX = 0;
+
+    function getPhaseMeta(key) {
+        return OBRAS_PHASES_META.find(p => p.key === key) || OBRAS_PHASES_META[0];
+    }
+
+    function buildObraPages(obra) {
+        const pages = (obra.fases || []).map((fase, idx) => {
+            const meta = getPhaseMeta(fase.key);
+            return {
+                type: 'phase',
+                pageNum: idx + 1,
+                label: meta.label,
+                pct: meta.pct,
+                fecha: fase.fecha,
+                titulo: fase.titulo,
+                descripcion: fase.descripcion,
+                fotos: fase.fotos || [obra.imagenPrincipal]
+            };
+        });
+
+        // Regla de obra en progreso: si no está al 100%, agregar página "Continuará..." después de la última registrada
+        const lastPct = pages.length ? pages[pages.length - 1].pct : 0;
+        if (!obra.completada && lastPct < 100) {
+            const nextMeta = OBRAS_PHASES_META[pages.length] || OBRAS_PHASES_META[OBRAS_PHASES_META.length - 1];
+            pages.push({
+                type: 'continuara',
+                pageNum: pages.length + 1,
+                pct: lastPct,
+                completedCount: pages.length,
+                nextLabel: nextMeta ? nextMeta.label : 'Próxima fase'
+            });
+        }
+        return pages;
+    }
+
+    function renderProgressEmblem(pct, label) {
+        const radius = 26;
+        const circumference = 2 * Math.PI * radius;
+        const offset = circumference - (pct / 100) * circumference;
+        return `
+            <div class="obra-progress-emblem" title="Progreso de obra: ${pct}%">
+                <div class="emblem-ring-wrap">
+                    <svg class="emblem-ring-svg" viewBox="0 0 62 62">
+                        <circle class="emblem-ring-bg" cx="31" cy="31" r="${radius}"></circle>
+                        <circle class="emblem-ring-fill" cx="31" cy="31" r="${radius}"
+                            stroke-dasharray="${circumference.toFixed(2)}"
+                            stroke-dashoffset="${offset.toFixed(2)}"></circle>
+                    </svg>
+                    <div class="emblem-logo-box">
+                        <img src="assets/MARCA CORPORATIVA/a2.png" alt="ARQELA" class="emblem-logo-img">
+                    </div>
+                </div>
+                <div class="emblem-pct-text">
+                    <span class="emblem-pct-num">${pct}%</span>
+                    <span class="emblem-pct-sub">${label || 'Avance'}</span>
+                </div>
+            </div>
+        `;
+    }
+
+    function renderBookPage(direction = null) {
+        if (!currentObra || !currentPages.length) return;
+
+        if (direction && spreadEl) {
+            const turnClass = direction === 'next' ? 'turning-next' : 'turning-prev';
+            spreadEl.classList.add(turnClass);
+            setTimeout(() => spreadEl.classList.remove(turnClass), 180);
+        }
+
+        const page = currentPages[currentPageIdx];
+        const total = currentPages.length;
+
+        if (page.type === 'continuara') {
+            const roadmapHtml = OBRAS_PHASES_META.map((m, i) => {
+                const done = i < page.completedCount;
+                return `<div class="roadmap-step ${done ? '' : 'is-pending'}">
+                    <span>${m.label}</span>
+                    <span>${done ? `${m.pct}%` : 'Pendiente'}</span>
+                </div>`;
+            }).join('');
+
+            pageLeftEl.innerHTML = `
+                <div class="book-continuara-left">
+                    <span class="book-entry-label">Línea de Avance · ${currentObra.nombre}</span>
+                    <div class="book-continuara-roadmap">${roadmapHtml}</div>
+                </div>
+            `;
+            pageRightEl.innerHTML = `
+                <div class="book-entry-header">
+                    <div class="book-entry-date-wrap">
+                        <span class="book-entry-label">Estado del Registro</span>
+                        <span class="book-entry-date">Obra en curso</span>
+                    </div>
+                    ${renderProgressEmblem(page.pct, 'Completado')}
+                </div>
+                <div class="book-continuara-right">
+                    <h4 class="book-continuara-title">Continuará...</h4>
+                    <p class="book-continuara-sub">Esta obra se encuentra actualmente en ejecución. Próxima etapa por documentar: <strong>${page.nextLabel}</strong>.</p>
+                </div>
+                <div class="book-entry-footer">
+                    <span>${currentObra.nombre}</span>
+                    <span>Pág. ${String(currentPageIdx + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}</span>
+                </div>
+            `;
+        } else {
+            const fotos = page.fotos.length ? page.fotos : [currentObra.imagenPrincipal];
+            pageLeftEl.innerHTML = `
+                <div class="book-main-photo">
+                    <img id="bookActivePhoto" src="${fotos[0]}" alt="${page.titulo}" onerror="this.src='assets/fondo.jpg'">
+                </div>
+                ${fotos.length > 1 ? `
+                    <div class="book-photo-thumbs">
+                        ${fotos.map((src, i) => `
+                            <div class="book-photo-thumb ${i === 0 ? 'active' : ''}" data-photo="${src}">
+                                <img src="${src}" alt="Registro ${i + 1}" onerror="this.src='assets/fondo.jpg'">
+                            </div>
+                        `).join('')}
+                    </div>
+                ` : ''}
+            `;
+
+            const activePhotoEl = pageLeftEl.querySelector('#bookActivePhoto');
+            pageLeftEl.querySelectorAll('.book-photo-thumb').forEach(thumb => {
+                thumb.addEventListener('click', () => {
+                    if (activePhotoEl) activePhotoEl.src = thumb.getAttribute('data-photo');
+                    pageLeftEl.querySelectorAll('.book-photo-thumb').forEach(t => t.classList.remove('active'));
+                    thumb.classList.add('active');
+                });
+            });
+
+            pageRightEl.innerHTML = `
+                <div class="book-entry-header">
+                    <div class="book-entry-date-wrap">
+                        <span class="book-entry-label">Fecha de Registro</span>
+                        <span class="book-entry-date">${page.fecha}</span>
+                    </div>
+                    ${renderProgressEmblem(page.pct, 'Progreso')}
+                </div>
+                <div class="book-entry-body">
+                    <span class="book-phase-kicker">Página ${String(page.pageNum).padStart(2, '0')} · ${page.label}</span>
+                    <h4 class="book-phase-title">${page.titulo}</h4>
+                    <p class="book-phase-desc">${page.descripcion}</p>
+                </div>
+                <div class="book-entry-footer">
+                    <span>${currentObra.nombre} · ${currentObra.ubicacion}</span>
+                    <span>Pág. ${String(currentPageIdx + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}</span>
+                </div>
+            `;
+        }
+
+        if (prevBtn) prevBtn.disabled = currentPageIdx === 0;
+        if (nextBtn) nextBtn.disabled = currentPageIdx === total - 1;
+
+        if (paginationEl) {
+            paginationEl.innerHTML = currentPages.map((p, idx) => `
+                <button type="button" class="book-page-dot ${idx === currentPageIdx ? 'active' : ''}" data-page="${idx}">
+                    ${p.type === 'continuara' ? '···' : idx + 1}
+                </button>
+            `).join('');
+            paginationEl.querySelectorAll('.book-page-dot').forEach(dot => {
+                dot.addEventListener('click', () => {
+                    const targetIdx = parseInt(dot.getAttribute('data-page'), 10);
+                    if (targetIdx !== currentPageIdx) {
+                        const dir = targetIdx > currentPageIdx ? 'next' : 'prev';
+                        currentPageIdx = targetIdx;
+                        renderBookPage(dir);
+                    }
+                });
+            });
+        }
+    }
+
+    function openObraBook(obra) {
+        currentObra = obra;
+        currentPages = buildObraPages(obra);
+        currentPageIdx = 0;
+
+        if (bookTitleEl) bookTitleEl.textContent = obra.nombre;
+        if (bookStatusEl) bookStatusEl.textContent = `${obra.issue} · ${obra.estadoActual}`;
+
+        renderBookPage();
+        modalEl.classList.add('active');
+        modalEl.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeObraBook() {
+        modalEl.classList.remove('active');
+        modalEl.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+    }
+
+    // Render magazine editorial list
+    listEl.innerHTML = '';
+    OBRAS_DATA.forEach(obra => {
+        const card = document.createElement('article');
+        card.className = 'obra-magazine-card';
+        card.setAttribute('tabindex', '0');
+        card.setAttribute('role', 'button');
+        card.setAttribute('aria-label', `Abrir diario de obra de ${obra.nombre}`);
+
+        const registeredCount = (obra.fases || []).length;
+        const pct = registeredCount ? getPhaseMeta(obra.fases[registeredCount - 1].key).pct : 0;
+
+        card.innerHTML = `
+            <div class="obra-mag-media">
+                <img src="${obra.imagenPrincipal}" alt="${obra.nombre}" onerror="this.src='assets/fondo.jpg'">
+                <span class="obra-mag-issue">${obra.issue}</span>
+            </div>
+            <div class="obra-mag-body">
+                <div class="obra-mag-meta">
+                    <span class="obra-mag-location">${obra.ubicacion}</span>
+                    <span class="obra-status-pill ${obra.completada ? 'is-done' : 'is-progress'}">${obra.estadoActual}</span>
+                </div>
+                <h3 class="obra-mag-title">${obra.nombre}</h3>
+                <p class="obra-mag-desc">${obra.descripcionBreve}</p>
+                <div class="obra-mag-footer">
+                    <span class="obra-mag-cta">Abrir diario de obra <i class="fas fa-arrow-right"></i></span>
+                    <span class="obra-mag-phase-mini">${pct}% completado · ${registeredCount} de 4 fases</span>
+                </div>
+            </div>
+        `;
+
+        card.addEventListener('click', () => openObraBook(obra));
+        card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                openObraBook(obra);
+            }
+        });
+        listEl.appendChild(card);
+    });
+
+    if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+            if (currentPageIdx > 0) {
+                currentPageIdx--;
+                renderBookPage('prev');
+            }
+        });
+    }
+    if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+            if (currentPageIdx < currentPages.length - 1) {
+                currentPageIdx++;
+                renderBookPage('next');
+            }
+        });
+    }
+    if (closeBtn) closeBtn.addEventListener('click', closeObraBook);
+    modalEl.addEventListener('click', (e) => {
+        if (e.target === modalEl) closeObraBook();
+    });
+    modalEl.addEventListener('touchstart', (e) => {
+        if (e.changedTouches && e.changedTouches.length) {
+            touchStartX = e.changedTouches[0].screenX;
+        }
+    }, { passive: true });
+    modalEl.addEventListener('touchend', (e) => {
+        if (!modalEl.classList.contains('active') || !e.changedTouches || !e.changedTouches.length) return;
+        const deltaX = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(deltaX) > 50) {
+            if (deltaX < 0 && currentPageIdx < currentPages.length - 1) {
+                currentPageIdx++;
+                renderBookPage('next');
+            } else if (deltaX > 0 && currentPageIdx > 0) {
+                currentPageIdx--;
+                renderBookPage('prev');
+            }
+        }
+    }, { passive: true });
+    document.addEventListener('keydown', (e) => {
+        if (!modalEl.classList.contains('active')) return;
+        if (e.key === 'Escape') closeObraBook();
+        else if (e.key === 'ArrowLeft' && currentPageIdx > 0) {
+            currentPageIdx--;
+            renderBookPage('prev');
+        } else if (e.key === 'ArrowRight' && currentPageIdx < currentPages.length - 1) {
+            currentPageIdx++;
+            renderBookPage('next');
+        }
+    });
+}
+document.addEventListener('DOMContentLoaded', initObrasJournal);

@@ -87,48 +87,50 @@
     <main class="page-content">
         <section id="obras" class="section">
             <div class="container">
-                <div class="proyectos-header">
+                <div class="obras-masthead">
+                    <span class="obras-kicker">BITÁCORA CONSTRUCTIVA · ARQELA</span>
                     <h2 class="section-heading">OBRAS</h2>
+                    <p class="obras-lead">Crónica visual del proceso constructivo: desde la cimentación y la estructura hasta el detalle material de la obra terminada.</p>
                 </div>
-                <div class="pensamiento-header">
-                    <div class="vertical-line"></div>
-                    <div>
-                        <h3 class="pensamiento-title">Dirección y Ejecución Constructiva</h3>
-                        <p class="pensamiento-desc">Seguimiento técnico integral desde la implantación y cimentación hasta los acabados finales, garantizando fidelidad material, control estructural y calidad arquitectónica en cada obra ejecutada.</p>
-                    </div>
-                </div>
-                <div class="gallery-grid">
-                    <a href="proyecto-detalle.html?img=assets/PROJECT1.png&title=Zdenka&meta=2025+%7C+LP" class="gallery-item" data-img="assets/PROJECT1.png" data-title="Zdenka" data-meta="2025 | LP">
-                        <img src="assets/PROJECT1.png" alt="Zdenka" onerror="this.src='assets/fondo.jpg'">
-                        <div class="overlay">
-                            <div class="overlay-info">
-                                <span class="project-title">Zdenka</span>
-                                <span class="project-meta">2025 | LP</span>
-                            </div>
-                        </div>
-                    </a>
-                    <a href="proyecto-detalle.html?img=assets/PROJECT2.png&title=TORRE+CAMILA&meta=2024+%7C+LP" class="gallery-item" data-img="assets/PROJECT2.png" data-title="TORRE CAMILA" data-meta="2024 | LP">
-                        <img src="assets/PROJECT2.png" alt="Torre Camila" onerror="this.src='assets/fondo.jpg'">
-                        <div class="overlay">
-                            <div class="overlay-info">
-                                <span class="project-title">TORRE CAMILA</span>
-                                <span class="project-meta">2024 | LP</span>
-                            </div>
-                        </div>
-                    </a>
-                    <a href="proyecto-detalle.html?img=assets/PROJECT1.png&title=CASA+JACARAND%C3%81&meta=2023+%7C+CBBA" class="gallery-item" data-img="assets/PROJECT1.png" data-title="CASA JACARANDÁ" data-meta="2023 | CBBA">
-                        <img src="assets/PROJECT1.png" alt="Casa Jacarandá" onerror="this.src='assets/fondo.jpg'">
-                        <div class="overlay">
-                            <div class="overlay-info">
-                                <span class="project-title">CASA JACARANDÁ</span>
-                                <span class="project-meta">2023 | CBBA</span>
-                            </div>
-                        </div>
-                    </a>
-                </div>
+
+                <!-- Listado editorial estilo revista (renderizado desde OBRAS_DATA en script.js) -->
+                <div class="obras-magazine-list" id="obrasMagazineList"></div>
             </div>
         </section>
     </main>
+
+    <!-- Diario de Obra en formato Libro Abierto -->
+    <div id="obraBookModal" class="obra-book-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Diario de Obra">
+        <div class="obra-book-shell">
+            <div class="obra-book-topbar">
+                <div class="obra-book-topbar-meta">
+                    <span class="obra-book-kicker" id="bookObraStatus"></span>
+                    <h3 class="obra-book-title" id="bookObraTitle"></h3>
+                </div>
+                <button type="button" class="obra-book-close" id="obraBookClose" aria-label="Cerrar diario">✕</button>
+            </div>
+
+            <div class="obra-book-viewport">
+                <div class="obra-book-spread" id="obraBookSpread">
+                    <div class="book-spine-shadow" aria-hidden="true"></div>
+                    <!-- Página Izquierda: Fotografías del avance -->
+                    <div class="book-page book-page-left" id="bookPageLeft"></div>
+                    <!-- Página Derecha: Fecha, emblema de progreso y crónica -->
+                    <div class="book-page book-page-right" id="bookPageRight"></div>
+                </div>
+            </div>
+
+            <div class="obra-book-controls">
+                <button type="button" class="book-nav-btn" id="bookPrevBtn" aria-label="Página anterior">
+                    <i class="fas fa-arrow-left"></i> <span>Anterior</span>
+                </button>
+                <div class="book-pagination" id="bookPagination"></div>
+                <button type="button" class="book-nav-btn" id="bookNextBtn" aria-label="Página siguiente">
+                    <span>Siguiente</span> <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
 
     <footer class="grey-bar footer-global">
         <div class="container footer-bar">
