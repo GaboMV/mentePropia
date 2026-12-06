@@ -1269,6 +1269,21 @@ img { max-width: 100%; display: block; }
 .deep-nav-item.item-2 .segment-color { background-position: 50% 50%; }
 .deep-nav-item.item-3 .segment-color { background-position: 100% 50%; }
 
+/* 2-part Grid variant for Concursos detail (Idea Fuerza | Planos) */
+.deep-nav-grid.deep-nav-grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: 1fr;
+}
+.deep-nav-grid.deep-nav-grid-2 .deep-nav-item .segment-color {
+    background-size: 200% 100%;
+}
+.deep-nav-grid.deep-nav-grid-2 .deep-nav-item.item-1 .segment-color {
+    background-position: 0% 50%;
+}
+.deep-nav-grid.deep-nav-grid-2 .deep-nav-item.item-2 .segment-color {
+    background-position: 100% 50%;
+}
+
 /* Ficha técnica resumida superpuesta en el bloque Área Técnica */
 .deep-nav-ficha-mini {
     margin-top: 10px;
@@ -3852,6 +3867,206 @@ main, .page-content { flex: 1 0 auto; }
     }
     .book-nav-btn {
         padding: 10px 14px;
+    }
+}
+
+/* ==========================================================================
+   SECCIÓN ESTUDIO: WORKSHOPS, SEMINARIOS, LIBROS Y BLOGS (Estilo Trayectoria)
+   ========================================================================== */
+.estudio-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+}
+.estudio-section-header .notas-title {
+    margin-bottom: 0;
+}
+
+.estudio-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+@media (max-width: 1024px) {
+    .estudio-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+@media (max-width: 560px) {
+    .estudio-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.estudio-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    background: #FFFFFF;
+}
+.estudio-card-media {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    background: #181818;
+    margin-bottom: 14px;
+}
+.estudio-card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(100%);
+    transition: filter 0.55s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    display: block;
+}
+.estudio-card:hover .estudio-card-media img {
+    filter: grayscale(0%);
+    transform: scale(1.04);
+}
+
+/* Hover Header replicando estética Trayectoria (borde izquierdo + tipografía Montserrat) */
+.estudio-hover-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 16px 16px 24px;
+    background: linear-gradient(180deg, rgba(16, 16, 16, 0.92) 0%, rgba(16, 16, 16, 0.72) 68%, transparent 100%);
+    color: #FFFFFF;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: opacity 0.32s ease, transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+    z-index: 2;
+}
+.estudio-card:hover .estudio-hover-header,
+.estudio-card:focus-visible .estudio-hover-header {
+    opacity: 1;
+    transform: translateY(0);
+}
+.estudio-hover-inner {
+    border-left: 3px solid #CCCCCC;
+    padding-left: 12px;
+    text-align: left;
+}
+.estudio-hover-cat {
+    display: block;
+    font-family: var(--font-heading, 'Montserrat', sans-serif);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #CCCCCC;
+    margin-bottom: 4px;
+}
+.estudio-hover-title {
+    font-family: var(--font-heading, 'Montserrat', sans-serif);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    margin: 0 0 4px 0;
+    line-height: 1.25;
+}
+.estudio-hover-meta {
+    font-family: var(--font-body, 'Inter', sans-serif);
+    font-size: 0.76rem;
+    color: rgba(255, 255, 255, 0.85);
+    margin: 0;
+    line-height: 1.4;
+}
+
+.estudio-card-caption .news-text {
+    margin-bottom: 6px;
+}
+.estudio-card-cat-tag {
+    display: inline-block;
+    font-family: var(--font-heading, 'Montserrat', sans-serif);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #777777;
+    margin-bottom: 6px;
+}
+
+@media (hover: none), (max-width: 768px) {
+    .estudio-hover-header {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Estudio Reader Modal */
+.estudio-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(12, 12, 12, 0.88);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    z-index: 10070;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+.estudio-modal.active {
+    display: flex;
+}
+.estudio-modal-card {
+    background: #FFFFFF;
+    color: #222222;
+    max-width: 760px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 6px;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    position: relative;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+.estudio-modal-media {
+    background: #181818;
+}
+.estudio-modal-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.estudio-modal-body {
+    padding: 32px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: left;
+}
+.estudio-modal-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.08);
+    border: none;
+    color: #111111;
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+@media (max-width: 700px) {
+    .estudio-modal-card {
+        grid-template-columns: 1fr;
+    }
+    .estudio-modal-media {
+        aspect-ratio: 16 / 10;
     }
 }
 

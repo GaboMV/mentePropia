@@ -954,6 +954,102 @@ function renderSquareMosaicGallery({ container, images, onOpenLightbox }) {
     }
 }
 
+/**
+ * Controlador reutilizable de Lightbox (flechas, teclado y swipe táctil).
+ */
+function createLightboxController() {
+    const lightboxModal = document.getElementById('galeriaLightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+    const lightboxCounter = document.getElementById('lightboxCounter');
+    const lightboxClose = document.getElementById('lightboxClose');
+    const lightboxPrev = document.getElementById('lightboxPrev');
+    const lightboxNext = document.getElementById('lightboxNext');
+
+    let lightboxImages = [];
+    let currentLightboxIndex = 0;
+    let touchStartX = 0;
+
+    function updateSlide() {
+        if (!lightboxImg || !lightboxImages.length) return;
+        const current = lightboxImages[currentLightboxIndex];
+        lightboxImg.src = current.src;
+        lightboxImg.alt = 'Vista ampliada';
+        if (lightboxCaption) lightboxCaption.textContent = '';
+        if (lightboxCounter) {
+            lightboxCounter.textContent = `${currentLightboxIndex + 1} / ${lightboxImages.length}`;
+        }
+        const showNav = lightboxImages.length > 1;
+        if (lightboxPrev) lightboxPrev.style.display = showNav ? 'flex' : 'none';
+        if (lightboxNext) lightboxNext.style.display = showNav ? 'flex' : 'none';
+    }
+
+    function open(images, startIndex = 0) {
+        if (!lightboxModal || !lightboxImg || !images || !images.length) return;
+        lightboxImages = images;
+        currentLightboxIndex = Math.max(0, Math.min(startIndex, images.length - 1));
+        updateSlide();
+        lightboxModal.classList.add('active');
+        lightboxModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function show(nextIndex) {
+        if (!lightboxImages.length) return;
+        currentLightboxIndex = (nextIndex + lightboxImages.length) % lightboxImages.length;
+        updateSlide();
+    }
+
+    function close() {
+        if (!lightboxModal) return;
+        lightboxModal.classList.remove('active');
+        lightboxModal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+    }
+
+    if (lightboxClose) lightboxClose.addEventListener('click', close);
+    if (lightboxPrev) {
+        lightboxPrev.addEventListener('click', (e) => {
+            e.stopPropagation();
+            show(currentLightboxIndex - 1);
+        });
+    }
+    if (lightboxNext) {
+        lightboxNext.addEventListener('click', (e) => {
+            e.stopPropagation();
+            show(currentLightboxIndex + 1);
+        });
+    }
+    if (lightboxImg) lightboxImg.addEventListener('click', (e) => e.stopPropagation());
+    if (lightboxModal) {
+        lightboxModal.addEventListener('click', (e) => {
+            if (e.target === lightboxModal) close();
+        });
+        lightboxModal.addEventListener('touchstart', (e) => {
+            if (e.changedTouches && e.changedTouches.length) {
+                touchStartX = e.changedTouches[0].screenX;
+            }
+        }, { passive: true });
+        lightboxModal.addEventListener('touchend', (e) => {
+            if (!lightboxModal.classList.contains('active') || !e.changedTouches || !e.changedTouches.length) return;
+            const deltaX = e.changedTouches[0].screenX - touchStartX;
+            if (Math.abs(deltaX) > 45) {
+                if (deltaX < 0) show(currentLightboxIndex + 1);
+                else show(currentLightboxIndex - 1);
+            }
+        }, { passive: true });
+    }
+    document.addEventListener('keydown', (e) => {
+        if (lightboxModal && lightboxModal.classList.contains('active')) {
+            if (e.key === 'Escape') close();
+            else if (e.key === 'ArrowLeft') show(currentLightboxIndex - 1);
+            else if (e.key === 'ArrowRight') show(currentLightboxIndex + 1);
+        }
+    });
+
+    return { open, close };
+}
+
 function initStageDetailSection() {
     const stageSection = document.getElementById('stage-detail-section');
     if (!stageSection) return;
@@ -1066,98 +1162,7 @@ function initStageDetailSection() {
     const tabBtns = document.querySelectorAll('.stage-tab-btn');
     const deepNavItems = document.querySelectorAll('.deep-nav-item[data-stage]');
     const galleryContainer = document.getElementById('stageSquareMosaicGallery');
-
-    // Lightbox modal elements & carousel state
-    const lightboxModal = document.getElementById('galeriaLightbox');
-    const lightboxImg = document.getElementById('lightboxImg');
-    const lightboxCaption = document.getElementById('lightboxCaption');
-    const lightboxCounter = document.getElementById('lightboxCounter');
-    const lightboxClose = document.getElementById('lightboxClose');
-    const lightboxPrev = document.getElementById('lightboxPrev');
-    const lightboxNext = document.getElementById('lightboxNext');
-
-    let lightboxImages = [];
-    let currentLightboxIndex = 0;
-    let touchStartX = 0;
-
-    function updateLightboxSlide() {
-        if (!lightboxImg || !lightboxImages.length) return;
-        const current = lightboxImages[currentLightboxIndex];
-        lightboxImg.src = current.src;
-        lightboxImg.alt = 'Vista ampliada';
-        if (lightboxCaption) lightboxCaption.textContent = '';
-        if (lightboxCounter) {
-            lightboxCounter.textContent = `${currentLightboxIndex + 1} / ${lightboxImages.length}`;
-        }
-        const showNav = lightboxImages.length > 1;
-        if (lightboxPrev) lightboxPrev.style.display = showNav ? 'flex' : 'none';
-        if (lightboxNext) lightboxNext.style.display = showNav ? 'flex' : 'none';
-    }
-
-    function openLightbox(images, startIndex = 0) {
-        if (!lightboxModal || !lightboxImg || !images || !images.length) return;
-        lightboxImages = images;
-        currentLightboxIndex = Math.max(0, Math.min(startIndex, images.length - 1));
-        updateLightboxSlide();
-        lightboxModal.classList.add('active');
-        lightboxModal.setAttribute('aria-hidden', 'false');
-        document.body.style.overflow = 'hidden';
-    }
-
-    function showLightboxImage(nextIndex) {
-        if (!lightboxImages.length) return;
-        currentLightboxIndex = (nextIndex + lightboxImages.length) % lightboxImages.length;
-        updateLightboxSlide();
-    }
-
-    function closeLightbox() {
-        if (!lightboxModal) return;
-        lightboxModal.classList.remove('active');
-        lightboxModal.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = '';
-    }
-
-    if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
-    if (lightboxPrev) {
-        lightboxPrev.addEventListener('click', (e) => {
-            e.stopPropagation();
-            showLightboxImage(currentLightboxIndex - 1);
-        });
-    }
-    if (lightboxNext) {
-        lightboxNext.addEventListener('click', (e) => {
-            e.stopPropagation();
-            showLightboxImage(currentLightboxIndex + 1);
-        });
-    }
-    if (lightboxImg) {
-        lightboxImg.addEventListener('click', (e) => e.stopPropagation());
-    }
-    if (lightboxModal) {
-        lightboxModal.addEventListener('click', (e) => {
-            if (e.target === lightboxModal) closeLightbox();
-        });
-        lightboxModal.addEventListener('touchstart', (e) => {
-            if (e.changedTouches && e.changedTouches.length) {
-                touchStartX = e.changedTouches[0].screenX;
-            }
-        }, { passive: true });
-        lightboxModal.addEventListener('touchend', (e) => {
-            if (!lightboxModal.classList.contains('active') || !e.changedTouches || !e.changedTouches.length) return;
-            const deltaX = e.changedTouches[0].screenX - touchStartX;
-            if (Math.abs(deltaX) > 45) {
-                if (deltaX < 0) showLightboxImage(currentLightboxIndex + 1);
-                else showLightboxImage(currentLightboxIndex - 1);
-            }
-        }, { passive: true });
-    }
-    document.addEventListener('keydown', (e) => {
-        if (lightboxModal && lightboxModal.classList.contains('active')) {
-            if (e.key === 'Escape') closeLightbox();
-            else if (e.key === 'ArrowLeft') showLightboxImage(currentLightboxIndex - 1);
-            else if (e.key === 'ArrowRight') showLightboxImage(currentLightboxIndex + 1);
-        }
-    });
+    const lightbox = createLightboxController();
 
     function selectStage(stageKey, scrollToSection = false) {
         if (!stageDataMap[stageKey]) return;
@@ -1186,7 +1191,7 @@ function initStageDetailSection() {
         renderSquareMosaicGallery({
             container: galleryContainer,
             images: stageData.images,
-            onOpenLightbox: openLightbox
+            onOpenLightbox: lightbox.open
         });
 
         if (scrollToSection) {
@@ -1635,3 +1640,266 @@ function initObrasJournal() {
     });
 }
 document.addEventListener('DOMContentLoaded', initObrasJournal);
+
+// ==========================================================================
+// 9. SECCIÓN ESTUDIO (WORKSHOPS, SEMINARIOS, LIBROS, BLOGS)
+// ==========================================================================
+const ESTUDIO_DATA = [
+    {
+        id: 'ws-tectonica',
+        category: 'workshops',
+        categoryLabel: 'Workshops',
+        title: 'Taller de Tectónica Andina y Hormigón',
+        fecha: '18 Octubre 2025',
+        summary: 'Exploración experimental de encofrados, pigmentos minerales y prefabricación ligera en altura.',
+        desc: 'Workshop intensivo de cuatro días enfocado en la experimentación material con hormigón visto, agregados locales y sistemas de encofrado modulares adaptados a la topografía de La Paz.',
+        img: 'assets/PROJECT1.png'
+    },
+    {
+        id: 'ws-luz-materia',
+        category: 'workshops',
+        categoryLabel: 'Workshops',
+        title: 'Workshop Luz, Sombra y Atmósfera',
+        fecha: '02 Agosto 2025',
+        summary: 'Laboratorio de maquetas a escala real y análisis heliodón para vivienda colectiva.',
+        desc: 'Jornada práctica de diseño bioclimático donde los participantes ensayan aperturas cenitales, celosías y reflejos indirectos en modelos físicos.',
+        img: 'assets/ESDENKA/4.jpg'
+    },
+    {
+        id: 'sem-ciudad-altura',
+        category: 'seminarios',
+        categoryLabel: 'Seminarios',
+        title: 'Seminario Arquitectura en Altura',
+        fecha: '14 Junio 2025',
+        summary: 'Ciclo de ponencias sobre densidad urbana, infraestructura verde y resiliencia climática.',
+        desc: 'Encuentro interdisciplinario con urbanistas e ingenieros estructurales dedicado a repensar la densificación sostenible en ciudades cordilleranas.',
+        img: 'assets/PROJECT2.png'
+    },
+    {
+        id: 'sem-patrimonio',
+        category: 'seminarios',
+        categoryLabel: 'Seminarios',
+        title: 'Seminario Materia y Memoria',
+        fecha: '22 Marzo 2025',
+        summary: 'Diálogos sobre intervención contemporánea en tejidos históricos latinoamericanos.',
+        desc: 'Mesa de análisis y conferencias sobre estrategias de acupuntura urbana y diálogo respetuoso entre preexistencias patrimoniales y nueva arquitectura.',
+        img: 'assets/fondo.jpg'
+    },
+    {
+        id: 'lib-silencio',
+        category: 'libros',
+        categoryLabel: 'Libros',
+        title: 'Monografía: El Peso de lo Esencial',
+        fecha: 'Edición 2025 · 240 págs.',
+        summary: 'Compilación de ensayos, dibujos originales y planimetría comentada de 15 años de obra.',
+        desc: 'Publicación editorial impresa en papel algodón que reúne bocetos fundacionales, fotografías de proceso constructivo y reflexiones sobre la práctica contemporánea de ARQELA.',
+        img: 'assets/ESDENKA/3.jpg'
+    },
+    {
+        id: 'lib-manual',
+        category: 'libros',
+        categoryLabel: 'Libros',
+        title: 'Cuadernos Técnicos de Detalle Constructivo',
+        fecha: 'Edición 2024 · Vol. II',
+        summary: 'Guía gráfica de encuentros constructivos, carpinterías, impermeabilización y confort térmico.',
+        desc: 'Manual de consulta para estudios y dirección de obra con detalles a escala 1:5 y 1:10 probados en proyectos construidos.',
+        img: 'assets/ESDENKA/9.jpg'
+    },
+    {
+        id: 'blog-sublime',
+        category: 'blogs',
+        categoryLabel: 'Blogs',
+        title: 'Lo Sublime en la Escala Doméstica',
+        fecha: '21 Mayo 2025 · 4 min lectura',
+        summary: 'Algunas obras tienen el poder de detenernos y hacernos sentir más allá de lo meramente visual.',
+        desc: 'Reflexión sobre cómo el silencio espacial, la proporción exacta de un vano y la honestidad material construyen momentos memorables en la vida cotidiana.',
+        img: 'assets/ESDENKA/6.jpg'
+    },
+    {
+        id: 'blog-esencial',
+        category: 'blogs',
+        categoryLabel: 'Blogs',
+        title: 'Arquitectura que Trasciende el Tiempo',
+        fecha: '01 Abril 2025 · 3 min lectura',
+        summary: 'No es la novedad inmediata, sino la profundidad espacial la que da forma a lo que perdura.',
+        desc: 'Apuntes críticos frente a las modas formales efímeras, reivindicando la permanencia, el confort pasivo y la pertinencia cultural de cada proyecto.',
+        img: 'assets/ESDENKA/12.jpg'
+    }
+];
+
+function initEstudioSection() {
+    const gridEl = document.getElementById('estudioGrid');
+    if (!gridEl) return;
+
+    const filterBtns = document.querySelectorAll('#estudioCategoryFilters [data-estudio-filter]');
+    const modalEl = document.getElementById('estudioModal');
+    const modalClose = document.getElementById('estudioModalClose');
+    const modalImg = document.getElementById('estudioModalImg');
+    const modalTitle = document.getElementById('estudioModalTitle');
+    const modalMeta = document.getElementById('estudioModalMeta');
+    const modalDesc = document.getElementById('estudioModalDesc');
+    const modalDate = document.getElementById('estudioModalDate');
+
+    function openEstudioModal(item) {
+        if (!modalEl) return;
+        if (modalImg) modalImg.src = item.img;
+        if (modalTitle) modalTitle.textContent = item.title;
+        if (modalMeta) modalMeta.textContent = item.categoryLabel;
+        if (modalDesc) modalDesc.textContent = item.desc;
+        if (modalDate) modalDate.textContent = item.fecha;
+        modalEl.classList.add('active');
+        modalEl.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeEstudioModal() {
+        if (!modalEl) return;
+        modalEl.classList.remove('active');
+        modalEl.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+    }
+
+    function renderEstudioCards(categoryFilter = 'all') {
+        gridEl.innerHTML = '';
+        const items = categoryFilter === 'all'
+            ? ESTUDIO_DATA
+            : ESTUDIO_DATA.filter(i => i.category === categoryFilter);
+
+        items.forEach(item => {
+            const card = document.createElement('article');
+            card.className = 'estudio-card';
+            card.setAttribute('tabindex', '0');
+            card.setAttribute('role', 'button');
+            card.innerHTML = `
+                <div class="estudio-card-media">
+                    <img src="${item.img}" alt="${item.title}" loading="lazy" onerror="this.src='assets/fondo.jpg'">
+                    <div class="estudio-hover-header">
+                        <div class="estudio-hover-inner">
+                            <span class="estudio-hover-cat">${item.categoryLabel}</span>
+                            <h4 class="estudio-hover-title">${item.title}</h4>
+                            <p class="estudio-hover-meta">${item.summary}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="estudio-card-caption">
+                    <span class="estudio-card-cat-tag">${item.categoryLabel}</span>
+                    <p class="news-text"><strong>${item.title}:</strong> ${item.summary}</p>
+                    <span class="news-date">${item.fecha}</span>
+                </div>
+            `;
+            card.addEventListener('click', () => openEstudioModal(item));
+            card.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openEstudioModal(item);
+                }
+            });
+            gridEl.appendChild(card);
+        });
+    }
+
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            filterBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderEstudioCards(btn.getAttribute('data-estudio-filter') || 'all');
+        });
+    });
+
+    if (modalClose) modalClose.addEventListener('click', closeEstudioModal);
+    if (modalEl) {
+        modalEl.addEventListener('click', (e) => {
+            if (e.target === modalEl) closeEstudioModal();
+        });
+    }
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modalEl && modalEl.classList.contains('active')) {
+            closeEstudioModal();
+        }
+    });
+
+    renderEstudioCards('all');
+}
+document.addEventListener('DOMContentLoaded', initEstudioSection);
+
+// ==========================================================================
+// 10. DETALLE DE CONCURSO (2 BLOQUES: IDEA FUERZA | PLANOS + GALERÍA REUTILIZABLE)
+// ==========================================================================
+function initConcursoDetailSection() {
+    const sectionEl = document.getElementById('concurso-detail-section');
+    if (!sectionEl) return;
+
+    const params = new URLSearchParams(window.location.search);
+    const imgSrc = params.get('img') || 'assets/PROJECT2.png';
+    const title = params.get('title') || 'PARQUE URBANO NUBE';
+    const altImg = imgSrc.includes('PROJECT2') ? 'assets/PROJECT1.png' : 'assets/PROJECT2.png';
+
+    const titleEl = document.getElementById('concursoTitle');
+    const badgeEl = document.getElementById('concursoBadgeLabel');
+    const descEl = document.getElementById('concursoDesc');
+    const countEl = document.getElementById('concursoGalleryCount');
+    const galleryContainer = document.getElementById('concursoSquareMosaicGallery');
+    const tabBtns = document.querySelectorAll('[data-concurso-stage]');
+
+    if (titleEl) titleEl.textContent = title;
+    document.title = `ARQELA | ${title}`;
+
+    const concursoStages = {
+        'idea-fuerza': {
+            badge: 'IDEA FUERZA · CONCEPTO DE CONCURSO',
+            desc: 'Estrategia conceptual del concurso: respuesta bioclimática al contexto urbano, esquemas de implantación, lectura paisajística y diagramas de intención arquitectónica.',
+            images: [
+                { src: imgSrc, label: 'Diagrama Principal de Idea Fuerza' },
+                { src: altImg, label: 'Esquema Volumétrico y Flujos' },
+                { src: 'assets/fondo.jpg', label: 'Relación Urbana y Paisaje' },
+                { src: 'assets/ESDENKA/4.jpg', label: 'Atmósfera Espacial Propuesta' }
+            ]
+        },
+        'planos': {
+            badge: 'PLANOS · PLANIMETRÍA DE CONCURSO',
+            desc: 'Documentación técnica presentada al certamen: plantas de conjunto, zonificación programática, cortes longitudinales, secciones constructivas y láminas de detalle.',
+            images: [
+                { src: altImg, label: 'Planta General de Concurso' },
+                { src: imgSrc, label: 'Corte Bioclimático y Secciones' },
+                { src: 'assets/fondo.jpg', label: 'Elevaciones Urbanas' },
+                { src: 'assets/ESDENKA/3.jpg', label: 'Detalle de Espacios Públicos' }
+            ]
+        }
+    };
+
+    const lightbox = createLightboxController();
+
+    function selectConcursoStage(stageKey, scroll = false) {
+        const data = concursoStages[stageKey] || concursoStages['idea-fuerza'];
+        if (badgeEl) badgeEl.textContent = data.badge;
+        if (descEl) descEl.textContent = data.desc;
+        if (countEl) countEl.textContent = `${data.images.length} IMÁGENES`;
+
+        document.querySelectorAll('.stage-tab-btn[data-concurso-stage]').forEach(btn => {
+            btn.classList.toggle('active', btn.getAttribute('data-concurso-stage') === stageKey);
+        });
+
+        // Reutiliza exactamente el mismo componente de galería cuadrado + mosaico
+        renderSquareMosaicGallery({
+            container: galleryContainer,
+            images: data.images,
+            onOpenLightbox: lightbox.open
+        });
+
+        if (scroll) {
+            sectionEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    }
+
+    tabBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            const isCoverTile = btn.classList.contains('deep-nav-item');
+            selectConcursoStage(btn.getAttribute('data-concurso-stage'), isCoverTile);
+        });
+    });
+
+    selectConcursoStage('idea-fuerza', false);
+}
+document.addEventListener('DOMContentLoaded', initConcursoDetailSection);

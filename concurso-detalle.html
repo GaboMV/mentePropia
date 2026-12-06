@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARQELA | Concurso</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="navbar navbar-dark" id="main-nav">
+        <div class="container navbar-container">
+            <a href="index.html" class="logo brand-logo-combo" aria-label="ARQELA Estudio de Arquitectura">
+                <span class="brand-combo-icon">
+                    <img src="assets/MARCA CORPORATIVA/a2.png" alt="" class="brand-logo-img brand-logo-dark">
+                    <img src="assets/MARCA CORPORATIVA/aa3.png" alt="" class="brand-logo-img brand-logo-light">
+                </span>
+                <span class="brand-combo-text">
+                    <img src="assets/MARCA CORPORATIVA/a3.png" alt="ARQELA" class="brand-logo-img brand-logo-dark">
+                    <img src="assets/MARCA CORPORATIVA/aa4.png" alt="ARQELA" class="brand-logo-img brand-logo-light">
+                </span>
+            </a>
+            <div class="nav-right-cluster">
+                <nav class="nav-links">
+                    <div class="nav-dropdown-container">
+                        <a href="proyectos.html">PROYECTOS</a>
+                        <div class="nav-dropdown">
+                            <a href="proyectos.html#viviendas">Viviendas</a>
+                            <a href="proyectos.html#edificios">Edificios</a>
+                            <a href="proyectos.html#futuristicos" data-config-futuristicos>Futurísticos</a>
+                            <div class="nav-subdropdown-container">
+                                <a href="proyectos.html#diseno-industrial" class="nav-subdropdown-trigger">Diseño Industrial <i class="fas fa-chevron-right"></i></a>
+                                <div class="nav-subdropdown">
+                                    <a href="proyectos.html#mobiliario">Mobiliario</a>
+                                    <a href="proyectos.html#tecnologia">Tecnología</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="obras.html">OBRAS</a>
+                    <a href="estudio.html">ESTUDIO</a>
+                    <a href="concursos.html" class="active">CONCURSOS</a>
+                    <a href="trayectoria.html">TRAYECTORIA</a>
+                    <a href="somos.html" class="nav-aa-link" aria-label="Somos ARQELA">
+                        <img src="assets/MARCA CORPORATIVA/a2.png" alt="Somos" class="nav-aa-img nav-aa-dark">
+                        <img src="assets/MARCA CORPORATIVA/aa3.png" alt="Somos" class="nav-aa-img nav-aa-light">
+                    </a>
+                    <a href="contactos.html">CONTACTOS</a>
+                </nav>
+                <div class="nav-search-wrap">
+                    <div class="nav-search-box">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" class="nav-search-input" placeholder="Buscar proyectos..." aria-label="Buscar proyectos">
+                    </div>
+                    <div class="nav-search-results"></div>
+                </div>
+                <div class="nav-right-group">
+                    <button id="menuToggle" class="menu-toggle-btn" aria-label="Abrir Menú"><i class="fas fa-bars"></i></button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav id="mobileMenu" class="overlay-menu" aria-label="Menú móvil">
+        <button id="menuClose" class="menu-close-btn" aria-label="Cerrar Menú">✕</button>
+        <div class="overlay-menu-links">
+            <div class="mobile-search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" class="mobile-search-input" placeholder="Buscar proyectos...">
+            </div>
+            <a href="proyectos.html">PROYECTOS</a>
+            <a href="obras.html">OBRAS</a>
+            <a href="estudio.html">ESTUDIO</a>
+            <a href="concursos.html">CONCURSOS</a>
+            <a href="trayectoria.html">TRAYECTORIA</a>
+            <a href="somos.html" class="mobile-aa-link" aria-label="Somos ARQELA">
+                <img src="assets/MARCA CORPORATIVA/a2.png" alt="Somos" class="mobile-aa-img">
+            </a>
+            <a href="contactos.html">CONTACTOS</a>
+        </div>
+    </nav>
+
+    <main class="page-content">
+        <!-- Portada de Concurso partida en 2 bloques: Idea Fuerza | Planos -->
+        <div class="container">
+            <div class="project-deep-nav" style="--bg-img: url('assets/PROJECT2.png');">
+                <img src="assets/PROJECT2.png" class="project-base-img" alt="Detalle de Concurso" onerror="this.src='assets/fondo.jpg'">
+
+                <div class="deep-nav-grid deep-nav-grid-2">
+                    <a href="#concurso-detail-section" class="deep-nav-item item-1" data-concurso-stage="idea-fuerza">
+                        <div class="segment-color"></div>
+                        <div class="segment-shade"></div>
+                        <span>IDEA FUERZA</span>
+                    </a>
+                    <a href="#concurso-detail-section" class="deep-nav-item item-2" data-concurso-stage="planos">
+                        <div class="segment-color"></div>
+                        <div class="segment-shade"></div>
+                        <span>PLANOS</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Detalle del Concurso (reutiliza el mismo componente de galería cuadrado + mosaico) -->
+        <section id="concurso-detail-section" class="stage-detail-section">
+            <div class="container">
+                <div class="stage-nav-tabs">
+                    <button type="button" class="stage-tab-btn active" data-concurso-stage="idea-fuerza">IDEA FUERZA</button>
+                    <button type="button" class="stage-tab-btn" data-concurso-stage="planos">PLANOS</button>
+                </div>
+
+                <div class="stage-narrative-header">
+                    <div class="stage-narrative-main">
+                        <span class="stage-badge-label" id="concursoBadgeLabel">IDEA FUERZA · CONCEPTO DE CONCURSO</span>
+                        <h2 class="stage-title" id="concursoTitle">PARQUE URBANO NUBE</h2>
+                        <p class="stage-narrative-desc" id="concursoDesc"></p>
+                    </div>
+                </div>
+
+                <div class="square-mosaic-gallery" id="concursoSquareMosaicGallery"></div>
+
+                <div class="stage-gallery-footer">
+                    <div class="stage-social-share">
+                        <a href="https://www.facebook.com/mentepropiaai/?locale=es_LA" target="_blank" rel="noopener noreferrer" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/mentepropia.ai/" target="_blank" rel="noopener noreferrer" title="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://wa.me/59165117503" target="_blank" rel="noopener noreferrer" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://www.tiktok.com/@mentepropia.ai?_r=1&_t=ZS-9ApUSbqWD1Y" target="_blank" rel="noopener noreferrer" title="TikTok"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                    <span class="stage-gallery-count" id="concursoGalleryCount"></span>
+                </div>
+            </div>
+        </section>
+
+        <div class="container section">
+            <h3 class="related-title">OTROS CONCURSOS</h3>
+            <div class="gallery-grid related-grid">
+                <a href="concurso-detalle.html?img=assets/PROJECT2.png&title=PARQUE+URBANO+NUBE&meta=2025+%7C+SC" class="gallery-item" data-img="assets/PROJECT2.png" data-title="PARQUE URBANO NUBE" data-meta="2025 | SC">
+                    <img src="assets/PROJECT2.png" alt="Parque Urbano Nube" onerror="this.src='assets/fondo.jpg'">
+                    <div class="overlay">
+                        <div class="overlay-info">
+                            <span class="project-title">PARQUE URBANO NUBE</span>
+                            <span class="project-meta">2025 | SC</span>
+                        </div>
+                    </div>
+                </a>
+                <a href="concurso-detalle.html?img=assets/PROJECT1.png&title=CENTRO+CULTURAL+ILLIMANI&meta=2024+%7C+LP" class="gallery-item" data-img="assets/PROJECT1.png" data-title="CENTRO CULTURAL ILLIMANI" data-meta="2024 | LP">
+                    <img src="assets/PROJECT1.png" alt="Centro Cultural Illimani" onerror="this.src='assets/fondo.jpg'">
+                    <div class="overlay">
+                        <div class="overlay-info">
+                            <span class="project-title">CENTRO CULTURAL ILLIMANI</span>
+                            <span class="project-meta">2024 | LP</span>
+                        </div>
+                    </div>
+                </a>
+                <a href="concurso-detalle.html?img=assets/fondo.jpg&title=PABELL%C3%93N+DEL+ALTIPLANO&meta=2024+%7C+ORURO" class="gallery-item" data-img="assets/fondo.jpg" data-title="PABELLÓN DEL ALTIPLANO" data-meta="2024 | ORURO">
+                    <img src="assets/fondo.jpg" alt="Pabellón del Altiplano" onerror="this.src='assets/fondo.jpg'">
+                    <div class="overlay">
+                        <div class="overlay-info">
+                            <span class="project-title">PABELLÓN DEL ALTIPLANO</span>
+                            <span class="project-meta">2024 | ORURO</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="grey-bar footer-global">
+        <div class="container footer-bar">
+            <a href="index.html" class="footer-logo-wrap" aria-label="ARQELA Estudio de Arquitectura">
+                <img src="assets/MARCA CORPORATIVA/aa2.png" alt="ARQELA Estudio de Arquitectura" class="footer-logo-img">
+            </a>
+            <div class="footer-socials">
+                <a href="https://www.facebook.com/mentepropiaai/?locale=es_LA" target="_blank" rel="noopener noreferrer" class="social-circle" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://wa.me/59165117503" target="_blank" rel="noopener noreferrer" class="social-circle" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://www.instagram.com/mentepropia.ai/" target="_blank" rel="noopener noreferrer" class="social-circle" title="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.tiktok.com/@mentepropia.ai?_r=1&_t=ZS-9ApUSbqWD1Y" target="_blank" rel="noopener noreferrer" class="social-circle" title="TikTok"><i class="fab fa-tiktok"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lightbox Modal -->
+    <div id="galeriaLightbox" class="galeria-lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Visor de galería">
+        <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Cerrar vista">✕</button>
+        <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Imagen anterior">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <div class="lightbox-content">
+            <img id="lightboxImg" src="" alt="Vista ampliada">
+            <div class="lightbox-meta">
+                <span id="lightboxCounter" class="lightbox-counter"></span>
+            </div>
+        </div>
+        <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Imagen siguiente">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+    </div>
+
+    <script src="script.js"></script>
+    <button id="floating-audio-toggle" class="floating-audio-btn" title="Activar / Desactivar Música" aria-label="Control de audio">
+        <i class="fas fa-volume-mute"></i>
+    </button>
+    <audio id="bg-audio" loop><source src="assets/musica.mp3" type="audio/mpeg"></audio>
+</body>
+</html>
