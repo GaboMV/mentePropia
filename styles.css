@@ -4070,3 +4070,265 @@ main, .page-content { flex: 1 0 auto; }
     }
 }
 
+/* --- TRAYECTORIA: INSTITUCIONAL + PREMIOS Y RECONOCIMIENTOS --- */
+.trayectoria-institutional-desc {
+    max-width: 680px;
+    margin: 18px auto 0;
+    font-size: 0.92rem;
+    line-height: 1.75;
+    color: #555;
+    font-weight: 300;
+}
+
+.trayectoria-awards-wrap {
+    margin-top: 84px;
+    padding-top: 68px;
+    border-top: 1px solid #e5e5e5;
+}
+
+/* --- SOMOS: MISION, VISION Y EQUIPO --- */
+.mision-vision-section {
+    margin: 72px 0 80px;
+    padding: 56px 0;
+    border-top: 1px solid #e5e5e5;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.mision-vision-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 48px;
+}
+
+.mv-card {
+    background: #fafafa;
+    border: 1px solid #ececec;
+    padding: 40px 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.mv-eyebrow {
+    font-family: var(--font-heading);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #888;
+}
+
+.mv-title {
+    font-family: var(--font-heading);
+    font-size: 1.55rem;
+    font-weight: 400;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #222;
+}
+
+.mv-desc {
+    font-size: 0.94rem;
+    line-height: 1.8;
+    color: #555;
+    font-weight: 300;
+}
+
+.somos-equipo-section {
+    padding-top: 10px;
+}
+
+.somos-equipo-head {
+    text-align: center;
+    max-width: 660px;
+    margin: 0 auto 38px;
+}
+
+.somos-equipo-title {
+    font-family: var(--font-heading);
+    font-size: 1.75rem;
+    font-weight: 400;
+    letter-spacing: 5px;
+    color: #222;
+    margin-bottom: 12px;
+}
+
+.somos-equipo-subtitle {
+    font-size: 0.92rem;
+    line-height: 1.7;
+    color: #666;
+    font-weight: 300;
+}
+
+.somos-equipo-hero {
+    margin-bottom: 48px;
+}
+
+.equipo-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+}
+
+.equipo-card {
+    background: #fff;
+    border: 1px solid #eaeaea;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.equipo-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.07);
+}
+
+.equipo-card-photo {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: #f3f3f3;
+}
+
+.equipo-card-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: grayscale(18%);
+    transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+.equipo-card:hover .equipo-card-photo img {
+    transform: scale(1.03);
+    filter: grayscale(0%);
+}
+
+.equipo-card-body {
+    padding: 22px 22px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    flex: 1;
+}
+
+.equipo-card-header {
+    border-bottom: 1px solid #efefef;
+    padding-bottom: 12px;
+}
+
+.equipo-card-name {
+    font-family: var(--font-heading);
+    font-size: 0.98rem;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    color: #222;
+    margin-bottom: 4px;
+}
+
+.equipo-card-role {
+    font-size: 0.8rem;
+    color: #777;
+    font-weight: 300;
+    display: block;
+}
+
+.equipo-card-socials {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.equipo-social-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid #cfcfcf;
+    color: #333;
+    font-size: 0.85rem;
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.equipo-social-link:hover {
+    background: #111;
+    border-color: #111;
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+/* --- CONTACTOS: REDES SOCIALES --- */
+.contact-socials-section {
+    max-width: 900px;
+    margin: 56px auto 0;
+    padding-top: 40px;
+    border-top: 1px solid #e5e5e5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+}
+
+.contact-socials-label {
+    font-family: var(--font-heading);
+    font-size: 0.8rem;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #666;
+}
+
+.contact-socials-list {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.contact-social-circle {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1.5px solid #333;
+    color: #333;
+    font-size: 1rem;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+.contact-social-circle:hover {
+    background: #111;
+    color: #fff;
+    transform: translateY(-3px);
+}
+
+@media (max-width: 900px) {
+    .equipo-cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+    }
+}
+
+@media (max-width: 768px) {
+    .mision-vision-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+    .mv-card {
+        padding: 28px 24px;
+    }
+    .equipo-cards-grid {
+        grid-template-columns: 1fr;
+    }
+    .trayectoria-awards-wrap {
+        margin-top: 56px;
+        padding-top: 48px;
+    }
+}
+
+

@@ -1903,3 +1903,110 @@ function initConcursoDetailSection() {
     selectConcursoStage('idea-fuerza', false);
 }
 document.addEventListener('DOMContentLoaded', initConcursoDetailSection);
+
+/* --- SOMOS: DATOS Y TARJETAS DEL EQUIPO --- */
+// Constante editable para actualizar integrantes, fotografías y enlaces sociales
+const EQUIPO_DATA = [
+    {
+        nombre: 'Arq. Sebastián Fernández de Córdova',
+        cargo: 'Director de Arquitectura',
+        foto: 'assets/equipo2.png',
+        redes: {
+            instagram: 'https://www.instagram.com/sebastian_placeholder/',
+            linkedin: 'https://www.linkedin.com/in/sebastian-placeholder/',
+            facebook: 'https://www.facebook.com/sebastian.placeholder'
+        }
+    },
+    {
+        nombre: 'Arq. Erika Peinado Vaca Diez',
+        cargo: 'Arquitecta Senior de Diseño',
+        foto: 'assets/fondo.jpg',
+        redes: {
+            instagram: 'https://www.instagram.com/erika_placeholder/',
+            linkedin: 'https://www.linkedin.com/in/erika-placeholder/'
+        }
+    },
+    {
+        nombre: 'Arq. Mariano Donoso Rea',
+        cargo: 'Coordinador de Proyectos',
+        foto: 'assets/fondo.jpg',
+        redes: {
+            instagram: 'https://www.instagram.com/mariano_placeholder/',
+            linkedin: 'https://www.linkedin.com/in/mariano-placeholder/',
+            tiktok: 'https://www.tiktok.com/@mariano_placeholder'
+        }
+    },
+    {
+        nombre: 'Arq. Carolina Souto',
+        cargo: 'Arquitectura y Desarrollo Técnico',
+        foto: 'assets/fondo.jpg',
+        redes: {
+            instagram: 'https://www.instagram.com/carolina_placeholder/',
+            linkedin: 'https://www.linkedin.com/in/carolina-placeholder/'
+        }
+    },
+    {
+        nombre: 'Arq. Estefani Mendoza',
+        cargo: 'Diseño Espacial e Interiorismo',
+        foto: 'assets/fondo.jpg',
+        redes: {
+            instagram: 'https://www.instagram.com/estefani_placeholder/',
+            tiktok: 'https://www.tiktok.com/@estefani_placeholder'
+        }
+    },
+    {
+        nombre: 'Ing. Luis El-Hage',
+        cargo: 'Dirección de Ingeniería y Obra',
+        foto: 'assets/fondo.jpg',
+        redes: {
+            linkedin: 'https://www.linkedin.com/in/luis-placeholder/',
+            facebook: 'https://www.facebook.com/luis.placeholder'
+        }
+    }
+];
+
+const EQUIPO_SOCIAL_META = {
+    instagram: { label: 'Instagram', icon: 'fab fa-instagram' },
+    facebook: { label: 'Facebook', icon: 'fab fa-facebook-f' },
+    linkedin: { label: 'LinkedIn', icon: 'fab fa-linkedin-in' },
+    tiktok: { label: 'TikTok', icon: 'fab fa-tiktok' }
+};
+
+function createEquipoCard(member) {
+    const card = document.createElement('article');
+    card.className = 'equipo-card';
+
+    const socialLinks = Object.entries(member.redes || {})
+        .filter(([, url]) => Boolean(url))
+        .map(([network, url]) => {
+            const meta = EQUIPO_SOCIAL_META[network] || { label: network, icon: 'fas fa-link' };
+            return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="equipo-social-link" aria-label="${meta.label} de ${member.nombre}" title="${meta.label}"><i class="${meta.icon}" aria-hidden="true"></i></a>`;
+        })
+        .join('');
+
+    card.innerHTML = `
+        <div class="equipo-card-photo">
+            <img src="${member.foto}" alt="${member.nombre}" loading="lazy">
+        </div>
+        <div class="equipo-card-body">
+            <header class="equipo-card-header">
+                <h4 class="equipo-card-name">${member.nombre}</h4>
+                <span class="equipo-card-role">${member.cargo}</span>
+            </header>
+            <div class="equipo-card-socials">${socialLinks}</div>
+        </div>
+    `;
+    return card;
+}
+
+function initSomosEquipo() {
+    const grid = document.getElementById('somosEquipoGrid');
+    if (!grid) return;
+
+    grid.innerHTML = '';
+    EQUIPO_DATA.forEach(member => {
+        grid.appendChild(createEquipoCard(member));
+    });
+}
+document.addEventListener('DOMContentLoaded', initSomosEquipo);
+
