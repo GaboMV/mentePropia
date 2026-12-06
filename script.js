@@ -112,8 +112,8 @@ function initHeaderSearch() {
             desc: 'Torre corporativa y residencial vanguardista en San Pedro, La Paz.'
         },
         {
-            title: 'ESDENKA',
-            shortTitle: 'ESDENKA',
+            title: 'Zdenka',
+            shortTitle: 'Zdenka',
             meta: '2025 | LP',
             category: 'edificios',
             categoryLabel: 'Edificios',
@@ -338,7 +338,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const mapData = {
         'bolivia': [
             { title: 'Torre Camila PB', city: 'La Paz, Bolivia', year: '2024' },
-            { title: 'ESDENKA', city: 'La Paz, Bolivia', year: '2025' },
+            { title: 'Zdenka', city: 'La Paz, Bolivia', year: '2025' },
             { title: 'Casa Jacarandá', city: 'Cochabamba, Bolivia', year: '2023' },
             { title: 'Edificio Quartier', city: 'Santa Cruz, Bolivia', year: '2023' },
             { title: 'Parque Urbano Nube', city: 'Santa Cruz, Bolivia', year: '2025' }
@@ -654,10 +654,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const params = new URLSearchParams(window.location.search);
 
         const imgSrc = params.get('img') || sessionStorage.getItem('currentProjectImg') || 'assets/PROJECT1.png';
-        let title = params.get('title') || sessionStorage.getItem('currentProjectTitle') || 'ESDENKA';
-        if (title.trim().toUpperCase() === 'CASA VB') {
-            title = 'ESDENKA';
-            sessionStorage.setItem('currentProjectTitle', 'ESDENKA');
+        let title = params.get('title') || sessionStorage.getItem('currentProjectTitle') || 'Zdenka';
+        if (['CASA VB', 'ESDENKA'].includes(title.trim().toUpperCase())) {
+            title = 'Zdenka';
+            sessionStorage.setItem('currentProjectTitle', 'Zdenka');
         }
         const meta = params.get('meta') || sessionStorage.getItem('currentProjectMeta');
 
@@ -795,16 +795,16 @@ function initStageDetailSection() {
 
     const params = new URLSearchParams(window.location.search);
     const currentProjectImg = params.get('img') || sessionStorage.getItem('currentProjectImg') || 'assets/PROJECT1.png';
-    let currentProjectTitle = params.get('title') || sessionStorage.getItem('currentProjectTitle') || 'ESDENKA';
-    if (currentProjectTitle.trim().toUpperCase() === 'CASA VB') {
-        currentProjectTitle = 'ESDENKA';
-        sessionStorage.setItem('currentProjectTitle', 'ESDENKA');
+    let currentProjectTitle = params.get('title') || sessionStorage.getItem('currentProjectTitle') || 'Zdenka';
+    if (['CASA VB', 'ESDENKA'].includes(currentProjectTitle.trim().toUpperCase())) {
+        currentProjectTitle = 'Zdenka';
+        sessionStorage.setItem('currentProjectTitle', 'Zdenka');
     }
     const altProjectImg = currentProjectImg.includes('PROJECT1') ? 'assets/PROJECT2.png' : 'assets/PROJECT1.png';
     const ambientImg = 'assets/fondo.jpg';
-    const isEsdenka = currentProjectTitle.trim().toUpperCase().includes('ESDENKA');
+    const isZdenka = currentProjectTitle.trim().toUpperCase().includes('ZDENKA');
 
-    const esdenkaInteriorImages = [
+    const zdenkaInteriorImages = [
         { src: 'assets/ESDENKA/3.jpg', label: 'Galería Cubierta y Parrillero' },
         { src: 'assets/ESDENKA/4.jpg', label: 'Área Social, Comedor y Barra Integrada' },
         { src: 'assets/ESDENKA/5.jpg', label: 'Sala de Estar y Área de Entretenimiento' },
@@ -823,8 +823,8 @@ function initStageDetailSection() {
         { src: ambientImg, label: 'Vista Crepuscular y Paisajismo' }
     ];
 
-    const interiorRenderImages = isEsdenka
-        ? esdenkaInteriorImages
+    const interiorRenderImages = isZdenka
+        ? zdenkaInteriorImages
         : [
             { src: altProjectImg, label: 'Área Social y Doble Altura' },
             { src: currentProjectImg, label: 'Estancia Principal e Iluminación Natural' },
