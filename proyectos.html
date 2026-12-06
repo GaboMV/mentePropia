@@ -29,12 +29,16 @@
                     <div class="nav-dropdown-container">
                         <a href="proyectos.html" class="active">PROYECTOS</a>
                         <div class="nav-dropdown">
-                            <a href="#all" class="filter-btn" data-filter="all">Todos</a>
-                            <a href="#casas" class="filter-btn" data-filter="casas">Casas</a>
+                            <a href="#viviendas" class="filter-btn" data-filter="viviendas">Viviendas</a>
                             <a href="#edificios" class="filter-btn" data-filter="edificios">Edificios</a>
-                            <a href="#futuristico" class="filter-btn" data-filter="futuristico">Futurístico</a>
-                            <a href="#culturales" class="filter-btn" data-filter="culturales">Culturales</a>
-                            <a href="#concursos" class="filter-btn" data-filter="concursos">Concursos</a>
+                            <a href="#futuristicos" class="filter-btn" data-filter="futuristicos" data-config-futuristicos>Futurísticos</a>
+                            <div class="nav-subdropdown-container">
+                                <a href="#diseno-industrial" class="filter-btn nav-subdropdown-trigger" data-filter="diseno-industrial">Diseño Industrial <i class="fas fa-chevron-right"></i></a>
+                                <div class="nav-subdropdown">
+                                    <a href="#mobiliario" class="filter-btn" data-filter="mobiliario">Mobiliario</a>
+                                    <a href="#tecnologia" class="filter-btn" data-filter="tecnologia">Tecnología</a>
+                                </div>
+                            </div>
                         </div>
                     </div>
                     <a href="obras.html">OBRAS</a>
@@ -87,13 +91,14 @@
                     <h2 class="section-heading">PROYECTOS</h2>
                 </div>
                 
-                <nav class="scrollable-filters">
+                <nav class="scrollable-filters" id="projectCategoryFilters">
                       <button class="filter-chip active" data-filter="all">Todos</button>
-                      <button class="filter-chip" data-filter="casas">Casas</button>
+                      <button class="filter-chip" data-filter="viviendas">Viviendas</button>
                       <button class="filter-chip" data-filter="edificios">Edificios</button>
-                      <button class="filter-chip" data-filter="futuristico">Futurístico</button>
-                      <button class="filter-chip" data-filter="culturales">Culturales</button>
-                      <button class="filter-chip" data-filter="concursos">Concursos</button>
+                      <button class="filter-chip" data-filter="futuristicos" id="chipFuturisticos" data-config-futuristicos>Futurísticos</button>
+                      <button class="filter-chip" data-filter="diseno-industrial">Diseño Industrial</button>
+                      <button class="filter-chip" data-filter="mobiliario">Mobiliario</button>
+                      <button class="filter-chip" data-filter="tecnologia">Tecnología</button>
                   </nav>
             </div>
             
@@ -117,7 +122,7 @@
                             </div>
                         </div>
                     </a>
-                    <a href="proyecto-detalle.html?img=assets/PROJECT1.png&title=EDIFICIO+QUARTIER&meta=2023+%7C+SC" class="gallery-item futuristico" data-img="assets/PROJECT1.png" data-title="EDIFICIO QUARTIER" data-meta="2023 | SC">
+                    <a href="proyecto-detalle.html?img=assets/PROJECT1.png&title=EDIFICIO+QUARTIER&meta=2023+%7C+SC" class="gallery-item futuristicos" data-img="assets/PROJECT1.png" data-title="EDIFICIO QUARTIER" data-meta="2023 | SC">
                         <img src="assets/PROJECT1.png" alt="Edificio Quartier" onerror="this.src='assets/fondo.jpg'">
                         <div class="overlay">
                             <div class="overlay-info">
@@ -126,7 +131,7 @@
                             </div>
                         </div>
                     </a>
-                    <a href="proyecto-detalle.html?img=assets/PROJECT2.png&title=CENTRO+CULTURAL&meta=2024+%7C+LP" class="gallery-item culturales" data-img="assets/PROJECT2.png" data-title="CENTRO CULTURAL" data-meta="2024 | LP">
+                    <a href="proyecto-detalle.html?img=assets/PROJECT2.png&title=CENTRO+CULTURAL&meta=2024+%7C+LP" class="gallery-item futuristicos" data-img="assets/PROJECT2.png" data-title="CENTRO CULTURAL" data-meta="2024 | LP">
                         <img src="assets/PROJECT2.png" alt="Centro Cultural Illimani" onerror="this.src='assets/fondo.jpg'">
                         <div class="overlay">
                             <div class="overlay-info">
@@ -135,7 +140,7 @@
                             </div>
                         </div>
                     </a>
-                    <a href="proyecto-detalle.html?img=assets/PROJECT1.png&title=CASA+JACARAND%C3%81&meta=2023+%7C+CBBA" class="gallery-item casas" data-img="assets/PROJECT1.png" data-title="CASA JACARANDÁ" data-meta="2023 | CBBA">
+                    <a href="proyecto-detalle.html?img=assets/PROJECT1.png&title=CASA+JACARAND%C3%81&meta=2023+%7C+CBBA" class="gallery-item viviendas" data-img="assets/PROJECT1.png" data-title="CASA JACARANDÁ" data-meta="2023 | CBBA">
                         <img src="assets/PROJECT1.png" alt="Casa Jacarandá" onerror="this.src='assets/fondo.jpg'">
                         <div class="overlay">
                             <div class="overlay-info">
@@ -144,12 +149,21 @@
                             </div>
                         </div>
                     </a>
-                    <a href="proyecto-detalle.html?img=assets/PROJECT2.png&title=PARQUE+URBANO&meta=2025+%7C+SC" class="gallery-item concursos" data-img="assets/PROJECT2.png" data-title="PARQUE URBANO" data-meta="2025 | SC">
-                        <img src="assets/PROJECT2.png" alt="Parque Urbano Nube" onerror="this.src='assets/fondo.jpg'">
+                    <a href="proyecto-detalle.html?img=assets/ESDENKA/7.jpg&title=COLECCI%C3%93N+KALA&meta=2025+%7C+LP" class="gallery-item diseno-industrial mobiliario" data-img="assets/ESDENKA/7.jpg" data-title="COLECCIÓN KALA" data-meta="2025 | LP">
+                        <img src="assets/ESDENKA/7.jpg" alt="Colección Kala - Mobiliario" onerror="this.src='assets/fondo.jpg'">
                         <div class="overlay">
                             <div class="overlay-info">
-                                <span class="project-title">PARQUE URBANO</span>
-                                <span class="project-meta">2025 | SC</span>
+                                <span class="project-title">COLECCIÓN KALA</span>
+                                <span class="project-meta">2025 | MOBILIARIO</span>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="proyecto-detalle.html?img=assets/PROJECT2.png&title=PABELL%C3%93N+SOLAR&meta=2025+%7C+LP" class="gallery-item diseno-industrial tecnologia" data-img="assets/PROJECT2.png" data-title="PABELLÓN SOLAR" data-meta="2025 | LP">
+                        <img src="assets/PROJECT2.png" alt="Pabellón Solar - Tecnología" onerror="this.src='assets/fondo.jpg'">
+                        <div class="overlay">
+                            <div class="overlay-info">
+                                <span class="project-title">PABELLÓN SOLAR</span>
+                                <span class="project-meta">2025 | TECNOLOGÍA</span>
                             </div>
                         </div>
                     </a>

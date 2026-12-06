@@ -29,12 +29,16 @@
                     <div class="nav-dropdown-container">
                         <a href="proyectos.html">PROYECTOS</a>
                         <div class="nav-dropdown">
-                            <a href="proyectos.html#all">Todos</a>
-                            <a href="proyectos.html#casas">Casas</a>
+                            <a href="proyectos.html#viviendas">Viviendas</a>
                             <a href="proyectos.html#edificios">Edificios</a>
-                            <a href="proyectos.html#futuristico">Futurístico</a>
-                            <a href="proyectos.html#culturales">Culturales</a>
-                            <a href="proyectos.html#concursos">Concursos</a>
+                            <a href="proyectos.html#futuristicos" data-config-futuristicos>Futurísticos</a>
+                            <div class="nav-subdropdown-container">
+                                <a href="proyectos.html#diseno-industrial" class="nav-subdropdown-trigger">Diseño Industrial <i class="fas fa-chevron-right"></i></a>
+                                <div class="nav-subdropdown">
+                                    <a href="proyectos.html#mobiliario">Mobiliario</a>
+                                    <a href="proyectos.html#tecnologia">Tecnología</a>
+                                </div>
+                            </div>
                         </div>
                     </div>
                     <a href="obras.html">OBRAS</a>
@@ -81,100 +85,80 @@
     </nav>
 
     <main class="page-content">
-        <!-- Dynamic Uncropped Segmented Grid Navigation -->
+        <!-- Dynamic 3-Block Segmented Cover Navigation -->
         <div class="container">
             <div class="project-deep-nav" style="--bg-img: url('assets/PROJECT1.png');">
                 <!-- Base image: adapts dynamically to any aspect ratio without cutting, grayscale by default -->
                 <img src="assets/PROJECT1.png" class="project-base-img" alt="Proyecto Detalle" onerror="this.src='assets/fondo.jpg'">
                 
-                <div class="deep-nav-grid">
+                <div class="deep-nav-grid deep-nav-grid-3">
                     <a href="#stage-detail-section" class="deep-nav-item item-1" data-stage="idea-fuerza">
                         <div class="segment-color"></div>
                         <div class="segment-shade"></div>
                         <span>IDEA FUERZA</span>
                     </a>
-                    <a href="#stage-detail-section" class="deep-nav-item item-2" data-stage="bocetos">
-                        <div class="segment-color"></div>
-                        <div class="segment-shade"></div>
-                        <span>BOCETOS</span>
-                    </a>
-                    <a href="#stage-detail-section" class="deep-nav-item item-3" data-stage="planos">
-                        <div class="segment-color"></div>
-                        <div class="segment-shade"></div>
-                        <span>PLANOS</span>
-                    </a>
-                    <div class="deep-nav-item item-4" data-stage="renders">
+                    <a href="#stage-detail-section" class="deep-nav-item item-2" data-stage="area-tecnica">
                         <div class="segment-color"></div>
                         <div class="segment-shade"></div>
                         <div class="deep-nav-content">
-                            <a href="#stage-detail-section" class="tile-main-link" data-stage="renders">
-                                <span>RENDERS</span>
-                            </a>
-                            <div class="tile-sublinks">
-                                <a href="#stage-detail-section" class="tile-sublink" data-stage="renders" data-sub="exterior">EXTERIOR</a>
-                                <span class="sublink-sep">/</span>
-                                <a href="#stage-detail-section" class="tile-sublink" data-stage="renders" data-sub="interior">INTERIOR</a>
+                            <span>ÁREA TÉCNICA</span>
+                            <div class="deep-nav-ficha-mini" id="coverFichaMini">
+                                <span class="ficha-mini-title" id="coverProjectTitle">Zdenka</span>
+                                <span class="ficha-mini-meta" id="coverProjectMeta">La Paz, Bolivia · 2025 · 654,17 m²</span>
                             </div>
                         </div>
-                    </div>
-                    <a href="#stage-detail-section" class="deep-nav-item item-5" data-stage="preparacion-terreno">
-                        <div class="segment-color"></div>
-                        <div class="segment-shade"></div>
-                        <span>PREPARACIÓN DEL TERRENO</span>
                     </a>
-                    <a href="#stage-detail-section" class="deep-nav-item item-6" data-stage="ejecucion">
+                    <a href="#stage-detail-section" class="deep-nav-item item-3" data-stage="el-proyecto">
                         <div class="segment-color"></div>
                         <div class="segment-shade"></div>
-                        <span>EJECUCIÓN</span>
+                        <span>EL PROYECTO</span>
                     </a>
                 </div>
             </div>
         </div>
 
-        <!-- Dynamic In-Page Stage Detail Section (Gallery + Ficha Técnica) -->
+        <!-- Dynamic In-Page Stage Detail Section (3 Unified Views: Idea Fuerza, Área Técnica, El Proyecto) -->
         <section id="stage-detail-section" class="stage-detail-section">
             <div class="container">
-                <!-- Stage Tabs Navigation -->
+                <!-- 3 Stage Tabs Navigation -->
                 <div class="stage-nav-tabs">
                     <button type="button" class="stage-tab-btn" data-stage="idea-fuerza">IDEA FUERZA</button>
-                    <button type="button" class="stage-tab-btn" data-stage="bocetos">BOCETOS</button>
-                    <button type="button" class="stage-tab-btn" data-stage="planos">PLANOS</button>
-                    <button type="button" class="stage-tab-btn active" data-stage="renders">RENDERS</button>
-                    <button type="button" class="stage-tab-btn" data-stage="preparacion-terreno">PREPARACIÓN DEL TERRENO</button>
-                    <button type="button" class="stage-tab-btn" data-stage="ejecucion">EJECUCIÓN</button>
-                    <button type="button" class="stage-tab-btn" data-stage="portafolio">PORTAFOLIO</button>
+                    <button type="button" class="stage-tab-btn" data-stage="area-tecnica">ÁREA TÉCNICA</button>
+                    <button type="button" class="stage-tab-btn active" data-stage="el-proyecto">EL PROYECTO</button>
                 </div>
 
-                <div class="stage-detail-grid" id="stageDetailGrid">
-                    <!-- Left Column: Masonry Gallery (CSS Grid dense) -->
-                    <div class="stage-gallery-col">
-                        <!-- Renders Sub-filter (Exterior / Interior) -->
-                        <div class="render-subfilter-nav show" id="renderSubfilterNav">
-                            <button type="button" class="render-subfilter-btn active" data-sub="all">TODOS</button>
-                            <button type="button" class="render-subfilter-btn" data-sub="exterior">EXTERIOR</button>
-                            <button type="button" class="render-subfilter-btn" data-sub="interior">INTERIOR</button>
-                        </div>
-
-                        <!-- Dynamic Masonry Gallery -->
-                        <div class="galeria-masonry" id="stageMasonryGallery"></div>
-
-                        <!-- Stage Footer / Social Share under Photo -->
-                        <div class="stage-gallery-footer">
-                            <div class="stage-social-share">
-                                <a href="https://www.facebook.com/mentepropiaai/?locale=es_LA" target="_blank" rel="noopener noreferrer" title="Facebook"><i class="fab fa-facebook-f"></i></a>
-                                <a href="https://www.instagram.com/mentepropia.ai/" target="_blank" rel="noopener noreferrer" title="Instagram"><i class="fab fa-instagram"></i></a>
-                                <a href="https://wa.me/59165117503" target="_blank" rel="noopener noreferrer" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-                                <a href="https://www.tiktok.com/@mentepropia.ai?_r=1&_t=ZS-9ApUSbqWD1Y" target="_blank" rel="noopener noreferrer" title="TikTok"><i class="fab fa-tiktok"></i></a>
-                            </div>
-                            <p class="stage-badge-label" id="stageBadgeLabel">RENDERS FOTORREALISTAS</p>
-                        </div>
-                    </div>
-
-                    <!-- Right Column: Project Title, Premios, Ficha Técnica & Equipo -->
-                    <div class="stage-info-col">
+                <!-- Dynamic Stage Narrative Header (Short / Technical / Poetic) -->
+                <div class="stage-narrative-header" id="stageNarrativeHeader">
+                    <div class="stage-narrative-main">
+                        <span class="stage-badge-label" id="stageBadgeLabel">EL PROYECTO · RENDERS UNIFICADOS</span>
                         <h2 class="stage-title" id="stageProjectTitle">Zdenka</h2>
-                        <div class="stage-info-divider"></div>
+                        <p class="stage-narrative-desc" id="stageNarrativeDesc"></p>
+                    </div>
+                    <div class="stage-tech-highlights" id="stageTechHighlights" style="display:none;">
+                        <div class="tech-highlight-pill"><strong>Lugar:</strong> <span id="techLugar">La Paz, Bolivia</span></div>
+                        <div class="tech-highlight-pill"><strong>Vistas:</strong> <span id="techVistas">Orientación solar Norte-Este y visuales abiertas</span></div>
+                        <div class="tech-highlight-pill"><strong>Planos:</strong> <span id="techPlanosResumen">Plantas, cortes bioclimáticos y elevaciones</span></div>
+                    </div>
+                </div>
 
+                <!-- Reusable Square + Mosaic Gallery Component (Shared across all 3 views) -->
+                <div class="square-mosaic-gallery" id="stageSquareMosaicGallery"></div>
+
+                <!-- Stage Footer / Social Share under Gallery -->
+                <div class="stage-gallery-footer">
+                    <div class="stage-social-share">
+                        <a href="https://www.facebook.com/mentepropiaai/?locale=es_LA" target="_blank" rel="noopener noreferrer" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/mentepropia.ai/" target="_blank" rel="noopener noreferrer" title="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://wa.me/59165117503" target="_blank" rel="noopener noreferrer" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://www.tiktok.com/@mentepropia.ai?_r=1&_t=ZS-9ApUSbqWD1Y" target="_blank" rel="noopener noreferrer" title="TikTok"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                    <span class="stage-gallery-count" id="stageGalleryCount"></span>
+                </div>
+
+                <!-- Ficha Técnica Completa (Conservada exactamente para Área Técnica) -->
+                <div class="stage-ficha-tecnica-panel" id="stageFichaTecnicaPanel">
+                    <div class="stage-info-divider"></div>
+                    <div class="ficha-tecnica-columns">
                         <div class="stage-info-block">
                             <h4 class="stage-block-title">PREMIOS Y MENCIONES</h4>
                             <p class="stage-block-text" id="stagePremiosText">1er Lugar en la IX Bienal Internacional de Santa Cruz: en la categoría "Proyecto" - 2024</p>
@@ -230,31 +214,6 @@
                         </div>
                     </div>
                 </div>
-
-                <!-- Bocetos Rich Proposal Presentation (Concepto, Metodología e Ideas Fuerza) -->
-                <div class="bocetos-proposal-container" id="bocetosProposalContainer">
-                    <h3 class="bocetos-heading">PROPUESTA CONCEPTUAL Y METODOLOGÍA</h3>
-                    <p class="bocetos-description" id="bocetosProposalDesc">
-                        La conceptualización del proyecto surge del análisis bioclimático y la relación simbiótica entre el contexto urbano y el volumen arquitectónico. A través de diagramas de masa, trazos primarios y modelos topográficos, se definieron los ejes estructurantes que guían el flujo espacial, la iluminación natural y la eficiencia estructural.
-                    </p>
-                    <div class="ideas-fuerza-grid">
-                        <div class="idea-fuerza-card">
-                            <span class="idea-fuerza-num">IDEA FUERZA 01</span>
-                            <h5 class="idea-fuerza-title">Integración con el Entorno</h5>
-                            <p class="idea-fuerza-text">Diálogo respetuoso con el relieve natural y orientación solar estratégica para optimizar la ventilación pasiva y la captura de luz diurna.</p>
-                        </div>
-                        <div class="idea-fuerza-card">
-                            <span class="idea-fuerza-num">IDEA FUERZA 02</span>
-                            <h5 class="idea-fuerza-title">Pureza Geométrica & Masa</h5>
-                            <p class="idea-fuerza-text">Volúmenes puros en voladizo que generan sombras proyectadas, reduciendo la carga térmica y aportando una firma arquitectónica icónica.</p>
-                        </div>
-                        <div class="idea-fuerza-card">
-                            <span class="idea-fuerza-num">IDEA FUERZA 03</span>
-                            <h5 class="idea-fuerza-title">Transición Interior-Exterior</h5>
-                            <p class="idea-fuerza-text">Aperturas modulares y galerías continuas que disuelven los límites entre el habitar y el paisaje exterior circundante.</p>
-                        </div>
-                    </div>
-                </div>
             </div>
         </section>
         
@@ -305,20 +264,6 @@
             </div>
         </div>
     </footer>
-
-    <!-- Fullscreen Gallery Grid Modal -->
-    <div id="galeriaFullscreen" class="galeria-fullscreen" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Galería completa">
-        <div class="fullscreen-gallery-header">
-            <div class="fullscreen-gallery-title-wrap">
-                <span class="fullscreen-gallery-project" id="fullscreenGalleryProject">Zdenka</span>
-                <span class="fullscreen-gallery-stage" id="fullscreenGalleryStage">RENDERS</span>
-            </div>
-            <button type="button" class="fullscreen-gallery-close" id="fullscreenGalleryClose" aria-label="Cerrar galería">✕</button>
-        </div>
-        <div class="fullscreen-gallery-body" id="fullscreenGalleryBody">
-            <div class="fullscreen-gallery-grid" id="fullscreenGalleryGrid"></div>
-        </div>
-    </div>
 
     <!-- Lightbox Modal -->
     <div id="galeriaLightbox" class="galeria-lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Visor de galería">

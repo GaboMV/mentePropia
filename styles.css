@@ -657,29 +657,69 @@ img { max-width: 100%; display: block; }
     position: absolute;
     top: 100%;
     left: 0;
-    background-color: #666;
+    background-color: #2C2C2C;
     display: none;
     flex-direction: column;
-    min-width: 150px;
-    padding: 10px 0;
-    border-radius: 4px;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    min-width: 195px;
+    padding: 8px 0;
+    border-radius: 6px;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.22);
+    z-index: 1050;
 }
-.nav-dropdown-container:hover .nav-dropdown { display: flex; }
+.nav-dropdown-container:hover .nav-dropdown,
+.nav-dropdown-container:focus-within .nav-dropdown { display: flex; }
 .nav-dropdown a, .nav-dropdown button {
     background: none;
     border: none;
     color: #fff !important;
     text-align: left;
-    padding: 10px 20px;
+    padding: 10px 18px;
     cursor: pointer;
     font-family: var(--font-heading);
     font-weight: 600;
-    font-size: 0.85rem;
+    font-size: 0.82rem;
     width: 100%;
-    text-transform: capitalize;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    transition: background-color 0.2s ease;
 }
-.nav-dropdown a:hover, .nav-dropdown button:hover { background-color: #555; }
+.nav-dropdown a:hover, .nav-dropdown button:hover { background-color: #424242; }
+
+/* Sub-dropdown (Diseño Industrial -> Mobiliario / Tecnología) */
+.nav-subdropdown-container {
+    position: relative;
+    width: 100%;
+}
+.nav-subdropdown-trigger i {
+    font-size: 0.68rem;
+    opacity: 0.8;
+    transition: transform 0.2s ease;
+}
+.nav-subdropdown-container:hover .nav-subdropdown-trigger i,
+.nav-subdropdown-container.is-open .nav-subdropdown-trigger i {
+    transform: translateX(2px);
+}
+.nav-subdropdown {
+    position: absolute;
+    top: -8px;
+    left: 100%;
+    background-color: #242424;
+    display: none;
+    flex-direction: column;
+    min-width: 170px;
+    padding: 8px 0;
+    border-radius: 6px;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.28);
+    border-left: 1px solid rgba(255,255,255,0.1);
+    z-index: 1060;
+}
+.nav-subdropdown-container:hover .nav-subdropdown,
+.nav-subdropdown-container:focus-within .nav-subdropdown,
+.nav-subdropdown-container.is-open .nav-subdropdown {
+    display: flex;
+}
 
 /* ===== HERO SECTION & AMBIENT FULLSCREEN EFFECT ===== */
 .hero-section { 
@@ -1182,7 +1222,7 @@ img { max-width: 100%; display: block; }
     width: auto;
 }
 
-/* 6-part Grid covering the image */
+/* 3-part Grid covering the image (Idea Fuerza | Área Técnica | El Proyecto) */
 .deep-nav-grid {
     position: absolute;
     top: 0;
@@ -1191,7 +1231,7 @@ img { max-width: 100%; display: block; }
     height: 100%;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: repeat(2, 1fr);
+    grid-template-rows: 1fr;
     z-index: 2;
 }
 
@@ -1215,7 +1255,7 @@ img { max-width: 100%; display: block; }
     width: 100%;
     height: 100%;
     background-image: var(--bg-img);
-    background-size: 300% 200%;
+    background-size: 300% 100%;
     background-repeat: no-repeat;
     opacity: 0;
     filter: grayscale(0%) contrast(105%);
@@ -1224,13 +1264,49 @@ img { max-width: 100%; display: block; }
     pointer-events: none;
 }
 
-/* Background positioning for each of the 6 tiles (3 cols x 2 rows) */
-.deep-nav-item.item-1 .segment-color { background-position: 0% 0%; }
-.deep-nav-item.item-2 .segment-color { background-position: 50% 0%; }
-.deep-nav-item.item-3 .segment-color { background-position: 100% 0%; }
-.deep-nav-item.item-4 .segment-color { background-position: 0% 100%; }
-.deep-nav-item.item-5 .segment-color { background-position: 50% 100%; }
-.deep-nav-item.item-6 .segment-color { background-position: 100% 100%; }
+/* Background positioning for each of the 3 vertical tiles */
+.deep-nav-item.item-1 .segment-color { background-position: 0% 50%; }
+.deep-nav-item.item-2 .segment-color { background-position: 50% 50%; }
+.deep-nav-item.item-3 .segment-color { background-position: 100% 50%; }
+
+/* Ficha técnica resumida superpuesta en el bloque Área Técnica */
+.deep-nav-ficha-mini {
+    margin-top: 10px;
+    padding: 8px 14px;
+    background: rgba(0, 0, 0, 0.48);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    max-width: 92%;
+    transition: background 0.3s ease;
+}
+.deep-nav-item:hover .deep-nav-ficha-mini {
+    background: rgba(0, 0, 0, 0.65);
+}
+.ficha-mini-title {
+    font-family: var(--font-heading, 'Montserrat', sans-serif);
+    font-size: clamp(0.72rem, 1vw, 0.88rem);
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #FFFFFF;
+    text-transform: uppercase;
+}
+.ficha-mini-meta {
+    font-family: var(--font-heading, 'Montserrat', sans-serif);
+    font-size: clamp(0.6rem, 0.82vw, 0.72rem);
+    font-weight: 400;
+    letter-spacing: 0.8px;
+    color: rgba(255, 255, 255, 0.88);
+}
+@media (max-width: 600px) {
+    .deep-nav-ficha-mini {
+        display: none;
+    }
+}
 
 /* Hover state reveals ONLY that segment in color */
 .deep-nav-item:hover .segment-color {
@@ -2199,7 +2275,210 @@ main, .page-content { flex: 1 0 auto; }
     }
 }
 
-/* ===== GALLERY ALL-THUMBNAIL STRIP (DIRECT CLICK-TO-CHANGE) ===== */
+/* ===== NARRATIVA, GALERÍA CUADRADO + MOSAICO Y FICHA TÉCNICA ===== */
+.stage-narrative-header {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 22px;
+}
+.stage-narrative-main {
+    max-width: 780px;
+}
+.stage-narrative-desc {
+    font-family: var(--font-body, 'Inter', sans-serif);
+    font-size: 0.94rem;
+    line-height: 1.65;
+    color: #444444;
+    margin: 8px 0 0 0;
+}
+.stage-tech-highlights {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.tech-highlight-pill {
+    font-family: var(--font-heading, 'Montserrat', sans-serif);
+    font-size: 0.76rem;
+    color: #222222;
+    background: #F5F5F5;
+    border: 1px solid #E4E4E4;
+    border-radius: 6px;
+    padding: 7px 12px;
+}
+
+/* Reusable Gallery Component: Large Square Left + Mosaic Right */
+.square-mosaic-gallery {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 14px;
+    align-items: stretch;
+    margin: 20px 0;
+}
+.square-mosaic-gallery.single-item {
+    grid-template-columns: minmax(0, 560px);
+}
+.mosaic-featured {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    width: 100%;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #F4F4F4;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    cursor: pointer;
+}
+.mosaic-featured img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+.mosaic-featured:hover img {
+    transform: scale(1.02);
+}
+.mosaic-nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 0.85rem;
+    z-index: 4;
+    opacity: 0;
+    transition: opacity 0.25s ease, background 0.2s ease, transform 0.2s ease;
+    outline: none;
+}
+.mosaic-featured:hover .mosaic-nav-btn,
+.mosaic-featured:focus-within .mosaic-nav-btn {
+    opacity: 1;
+}
+.mosaic-nav-btn:hover {
+    background: rgba(0, 0, 0, 0.85);
+    transform: translateY(-50%) scale(1.06);
+}
+.mosaic-prev { left: 12px; }
+.mosaic-next { right: 12px; }
+
+.mosaic-expand-btn {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.52);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 0.82rem;
+    z-index: 4;
+    opacity: 0;
+    transition: opacity 0.25s ease, background 0.2s ease;
+    outline: none;
+}
+.mosaic-featured:hover .mosaic-expand-btn {
+    opacity: 1;
+}
+@media (hover: none), (max-width: 768px) {
+    .mosaic-nav-btn,
+    .mosaic-expand-btn {
+        opacity: 1;
+    }
+}
+
+.mosaic-tiles {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    align-content: start;
+}
+.mosaic-tiles.mosaic-dense {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+.mosaic-tile {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #F4F4F4;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.mosaic-tile:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+}
+.mosaic-tile.active {
+    border-color: #111111;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+}
+.mosaic-tile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.stage-gallery-count {
+    font-family: var(--font-heading, 'Montserrat', sans-serif);
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    color: #777777;
+    text-transform: uppercase;
+}
+
+/* Ficha Técnica Panel (visible en Área Técnica) */
+.stage-ficha-tecnica-panel {
+    display: none;
+    margin-top: 32px;
+}
+.stage-ficha-tecnica-panel.show {
+    display: block;
+}
+.ficha-tecnica-columns {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    align-items: start;
+}
+@media (max-width: 900px) {
+    .ficha-tecnica-columns {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
+@media (max-width: 768px) {
+    .square-mosaic-gallery {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        margin: 16px 0;
+    }
+    .mosaic-tiles,
+    .mosaic-tiles.mosaic-dense {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+    }
+}
 .stage-thumb-strip {
     display: flex;
     gap: 10px;

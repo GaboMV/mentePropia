@@ -1,8 +1,56 @@
 // ==========================================================================
-// MENTE PROPIA - CORE APPLICATION SCRIPT
+// ARQELA - CORE APPLICATION SCRIPT
 // ==========================================================================
 
+// ==========================================================================
+// CONFIGURACIÓN DE CATEGORÍAS DE PROYECTOS
+// NOTA: Modifica aquí "FUTURISTICOS_LABEL" cuando este nombre cambie más adelante;
+// tanto el menú desplegable del header como los filtros de Proyectos lo leen de aquí.
+// ==========================================================================
+const PROJECT_CATEGORIES_CONFIG = {
+    FUTURISTICOS_LABEL: 'Futurísticos',
+    FUTURISTICOS_SLUG: 'futuristicos',
+    ITEMS: [
+        { label: 'Viviendas', slug: 'viviendas' },
+        { label: 'Edificios', slug: 'edificios' },
+        { label: 'Futurísticos', slug: 'futuristicos', isConfigurableRename: true },
+        {
+            label: 'Diseño Industrial',
+            slug: 'diseno-industrial',
+            children: [
+                { label: 'Mobiliario', slug: 'mobiliario' },
+                { label: 'Tecnología', slug: 'tecnologia' }
+            ]
+        }
+    ]
+};
+
 document.addEventListener('DOMContentLoaded', () => {
+    // Sync configurable category label ("Futurísticos") across dropdowns & chips
+    document.querySelectorAll('[data-config-futuristicos]').forEach(el => {
+        el.textContent = PROJECT_CATEGORIES_CONFIG.FUTURISTICOS_LABEL;
+    });
+
+    // Sub-dropdown toggle support for "Diseño Industrial" on click/touch
+    document.querySelectorAll('.nav-subdropdown-container').forEach(container => {
+        const trigger = container.querySelector('.nav-subdropdown-trigger');
+        if (trigger) {
+            trigger.addEventListener('click', (e) => {
+                if (e.target.closest('.nav-subdropdown')) return;
+                // Allow click to toggle sub-menu on touch devices if not already open
+                if (window.matchMedia('(hover: none)').matches && !container.classList.contains('is-open')) {
+                    e.preventDefault();
+                    container.classList.add('is-open');
+                }
+            });
+        }
+    });
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('.nav-subdropdown-container')) {
+            document.querySelectorAll('.nav-subdropdown-container.is-open').forEach(c => c.classList.remove('is-open'));
+        }
+    });
+
     // --- Navbar Behavior & Fade on Scroll ---
     let lastScrollY = window.scrollY;
     const navbar = document.getElementById('main-nav');
@@ -38,8 +86,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const filterBtns = document.querySelectorAll('.nav-dropdown .filter-btn');
     const galleryItems = document.querySelectorAll('.main-projects-grid .gallery-item, .gallery-grid .gallery-item');
 
-    function applyFilter(filterValue) {
+    const filterAliases = {
+        casas: 'viviendas',
+        futuristico: PROJECT_CATEGORIES_CONFIG.FUTURISTICOS_SLUG
+    };
+
+    function applyFilter(rawFilter) {
         if (!galleryItems.length) return;
+        const filterValue = filterAliases[rawFilter] || rawFilter || 'all';
 
         filterChips.forEach(chip => {
             if (chip.getAttribute('data-filter') === filterValue) {
@@ -50,11 +104,11 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         galleryItems.forEach(item => {
-            if (filterValue === 'all' || item.classList.contains(filterValue)) {
-                item.style.display = 'block';
-            } else {
-                item.style.display = 'none';
-            }
+            const matches =
+                filterValue === 'all' ||
+                item.classList.contains(filterValue) ||
+                (filterValue === 'diseno-industrial' && (item.classList.contains('mobiliario') || item.classList.contains('tecnologia')));
+            item.style.display = matches ? 'block' : 'none';
         });
     }
 
@@ -97,8 +151,8 @@ function initHeaderSearch() {
             title: 'PARQUE URBANO NUBE',
             shortTitle: 'PARQUE URBANO',
             meta: '2025 | SC',
-            category: 'concursos',
-            categoryLabel: 'Concursos',
+            category: 'futuristicos',
+            categoryLabel: PROJECT_CATEGORIES_CONFIG.FUTURISTICOS_LABEL,
             img: 'assets/PROJECT2.png',
             desc: 'Propuesta paisajística contemporánea y pabellones de sombra bioclimáticos en Santa Cruz.'
         },
@@ -106,8 +160,8 @@ function initHeaderSearch() {
             title: 'TORRE CAMILA',
             shortTitle: 'TORRE CAMILA',
             meta: '2024 | LP',
-            category: 'futuristico',
-            categoryLabel: 'Futurístico',
+            category: 'edificios',
+            categoryLabel: 'Edificios',
             img: 'assets/PROJECT2.png',
             desc: 'Torre corporativa y residencial vanguardista en San Pedro, La Paz.'
         },
@@ -124,8 +178,8 @@ function initHeaderSearch() {
             title: 'EDIFICIO QUARTIER',
             shortTitle: 'EDIFICIO QUARTIER',
             meta: '2023 | SC',
-            category: 'futuristico',
-            categoryLabel: 'Futurístico',
+            category: 'futuristicos',
+            categoryLabel: PROJECT_CATEGORIES_CONFIG.FUTURISTICOS_LABEL,
             img: 'assets/PROJECT1.png',
             desc: 'Complejo residencial y comercial con diseño arquitectónico contemporáneo en Santa Cruz.'
         },
@@ -133,8 +187,8 @@ function initHeaderSearch() {
             title: 'CENTRO CULTURAL ILLIMANI',
             shortTitle: 'CENTRO CULTURAL',
             meta: '2024 | LP',
-            category: 'culturales',
-            categoryLabel: 'Culturales',
+            category: 'futuristicos',
+            categoryLabel: PROJECT_CATEGORIES_CONFIG.FUTURISTICOS_LABEL,
             img: 'assets/PROJECT2.png',
             desc: 'Espacio multifuncional para difusión artística y auditorio acústico en La Paz.'
         },
@@ -142,10 +196,28 @@ function initHeaderSearch() {
             title: 'CASA JACARANDÁ',
             shortTitle: 'CASA JACARANDÁ',
             meta: '2023 | CBBA',
-            category: 'casas',
-            categoryLabel: 'Casas',
+            category: 'viviendas',
+            categoryLabel: 'Viviendas',
             img: 'assets/PROJECT1.png',
             desc: 'Vivienda sostenible con integración de patios interiores y vegetación en Cochabamba.'
+        },
+        {
+            title: 'COLECCIÓN KALA',
+            shortTitle: 'COLECCIÓN KALA',
+            meta: '2025 | LP',
+            category: 'mobiliario',
+            categoryLabel: 'Diseño Industrial · Mobiliario',
+            img: 'assets/ESDENKA/7.jpg',
+            desc: 'Línea de mobiliario arquitectónico en madera maciza y piedra natural.'
+        },
+        {
+            title: 'PABELLÓN SOLAR',
+            shortTitle: 'PABELLÓN SOLAR',
+            meta: '2025 | LP',
+            category: 'tecnologia',
+            categoryLabel: 'Diseño Industrial · Tecnología',
+            img: 'assets/PROJECT2.png',
+            desc: 'Prototipo modular con envolvente fotovoltaica y control térmico pasivo.'
         },
         {
             title: 'EDIFICIO LOS PINOS',
@@ -160,8 +232,8 @@ function initHeaderSearch() {
             title: 'CONDOMINIO LAS PALMAS',
             shortTitle: 'CONDOMINIO LAS PALMAS',
             meta: '2024 | SC',
-            category: 'casas',
-            categoryLabel: 'Casas',
+            category: 'viviendas',
+            categoryLabel: 'Viviendas',
             img: 'assets/PROJECT1.png',
             desc: 'Complejo residencial horizontal con enfoque biofílico en Santa Cruz.'
         },
@@ -169,8 +241,8 @@ function initHeaderSearch() {
             title: 'CASA MIRADOR LOS ANDES',
             shortTitle: 'MIRADOR LOS ANDES',
             meta: '2023 | CHILE',
-            category: 'casas',
-            categoryLabel: 'Chile',
+            category: 'viviendas',
+            categoryLabel: 'Viviendas · Chile',
             img: 'assets/PROJECT2.png',
             desc: 'Residencia en ladera con vistas panorámicas a la cordillera de Los Andes, Santiago.'
         },
@@ -178,8 +250,8 @@ function initHeaderSearch() {
             title: 'RESIDENCIA LAGUNA BRAVA',
             shortTitle: 'LAGUNA BRAVA',
             meta: '2024 | URUGUAY',
-            category: 'casas',
-            categoryLabel: 'Uruguay',
+            category: 'viviendas',
+            categoryLabel: 'Viviendas · Uruguay',
             img: 'assets/PROJECT1.png',
             desc: 'Vivienda minimalista con integración lacustre en Punta del Este, Uruguay.'
         }
@@ -787,8 +859,101 @@ function initDayNightVideo() {
 document.addEventListener('DOMContentLoaded', initDayNightVideo);
 
 // ==========================================================================
-// 7. DYNAMIC IN-PAGE STAGE DETAIL SECTION (Galleries, Renders & Bocetos)
+// 7. REUSABLE SQUARE + MOSAIC GALLERY COMPONENT & 3-BLOCK PROJECT DETAIL
 // ==========================================================================
+
+/**
+ * Componente reutilizable de galería:
+ * Un bloque cuadrado grande a la izquierda (imagen destacada con flechas de navegación)
+ * y una cuadrícula de mosaicos a la derecha con las demás imágenes.
+ */
+function renderSquareMosaicGallery({ container, images, onOpenLightbox }) {
+    if (!container) return;
+    container.innerHTML = '';
+    if (!images || !images.length) return;
+
+    let activeIndex = 0;
+    const isSingle = images.length === 1;
+    container.classList.toggle('single-item', isSingle);
+
+    // Bloque cuadrado grande a la izquierda
+    const featured = document.createElement('div');
+    featured.className = 'mosaic-featured';
+    featured.innerHTML = `
+        <img src="${images[0].src}" alt="Imagen destacada" onerror="this.src='assets/fondo.jpg'">
+        ${images.length > 1 ? `
+            <button type="button" class="mosaic-nav-btn mosaic-prev" aria-label="Imagen anterior"><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="mosaic-nav-btn mosaic-next" aria-label="Imagen siguiente"><i class="fas fa-chevron-right"></i></button>
+        ` : ''}
+        <button type="button" class="mosaic-expand-btn" aria-label="Ampliar galería"><i class="fas fa-expand"></i></button>
+    `;
+
+    const featuredImg = featured.querySelector('img');
+    const prevBtn = featured.querySelector('.mosaic-prev');
+    const nextBtn = featured.querySelector('.mosaic-next');
+    const expandBtn = featured.querySelector('.mosaic-expand-btn');
+
+    let tilesContainer = null;
+    if (!isSingle) {
+        tilesContainer = document.createElement('div');
+        tilesContainer.className = 'mosaic-tiles' + (images.length > 5 ? ' mosaic-dense' : '');
+    }
+
+    function setActive(index) {
+        activeIndex = (index + images.length) % images.length;
+        featuredImg.src = images[activeIndex].src;
+        if (tilesContainer) {
+            tilesContainer.querySelectorAll('.mosaic-tile').forEach(tile => {
+                const tileIdx = parseInt(tile.getAttribute('data-index'), 10);
+                tile.classList.toggle('active', tileIdx === activeIndex);
+            });
+        }
+    }
+
+    if (prevBtn) {
+        prevBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            setActive(activeIndex - 1);
+        });
+    }
+    if (nextBtn) {
+        nextBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            setActive(activeIndex + 1);
+        });
+    }
+    if (expandBtn) {
+        expandBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (onOpenLightbox) onOpenLightbox(images, activeIndex);
+        });
+    }
+    featured.addEventListener('click', () => {
+        if (onOpenLightbox) onOpenLightbox(images, activeIndex);
+    });
+
+    container.appendChild(featured);
+
+    if (tilesContainer) {
+        images.forEach((item, idx) => {
+            if (idx === 0 && images.length > 5) return; // keep featured slot + clean 3x4 or 3x3 mosaic of remaining
+            const tile = document.createElement('div');
+            tile.className = 'mosaic-tile' + (idx === activeIndex ? ' active' : '');
+            tile.setAttribute('data-index', String(idx));
+            tile.innerHTML = `<img src="${item.src}" alt="Mosaico de galería" loading="lazy" onerror="this.src='assets/fondo.jpg'">`;
+            tile.addEventListener('click', () => {
+                if (idx === activeIndex && onOpenLightbox) {
+                    onOpenLightbox(images, idx);
+                } else {
+                    setActive(idx);
+                }
+            });
+            tilesContainer.appendChild(tile);
+        });
+        container.appendChild(tilesContainer);
+    }
+}
+
 function initStageDetailSection() {
     const stageSection = document.getElementById('stage-detail-section');
     if (!stageSection) return;
@@ -817,93 +982,58 @@ function initStageDetailSection() {
         { src: 'assets/ESDENKA/12.jpg', label: 'Dormitorio Principal y Cabecera en Madera' }
     ];
 
-    const exteriorRenderImages = [
-        { src: currentProjectImg, label: 'Fachada Principal - Vista Frontal' },
-        { src: altProjectImg, label: 'Perspectiva Volumétrica Sur' },
-        { src: ambientImg, label: 'Vista Crepuscular y Paisajismo' }
-    ];
-
-    const interiorRenderImages = isZdenka
-        ? zdenkaInteriorImages
+    const unifiedRenders = isZdenka
+        ? [
+            { src: currentProjectImg, label: 'Zdenka · Fachada Principal' },
+            ...zdenkaInteriorImages,
+            { src: ambientImg, label: 'Entorno y Visuales' }
+        ]
         : [
-            { src: altProjectImg, label: 'Área Social y Doble Altura' },
-            { src: currentProjectImg, label: 'Estancia Principal e Iluminación Natural' },
-            { src: ambientImg, label: 'Cocina Integrada y Materialidad' }
+            { src: currentProjectImg, label: 'Vista Principal' },
+            { src: altProjectImg, label: 'Perspectiva Arquitectónica' },
+            { src: ambientImg, label: 'Espacialidad y Materialidad' }
         ];
 
-    // Rich Galleries Database for All Stages
-    const stageGalleries = {
+    // 3 Bloques del Proyecto: Idea Fuerza, Área Técnica, El Proyecto
+    const stageDataMap = {
         'idea-fuerza': {
             name: 'Idea Fuerza',
-            badge: 'IDEA FUERZA CONCEPTUAL',
+            badge: 'IDEA FUERZA · BOCETOS Y CONCEPTUALIZACIÓN',
+            description: 'Síntesis conceptual del partido arquitectónico: trazos primarios, dibujos de intención espacial e ideas de planos que estructuran la luz, la proporción y la relación con el entorno.',
             images: [
-                { src: currentProjectImg, label: 'Diagrama Volumétrico Primario' },
-                { src: altProjectImg, label: 'Ejes Estructurantes y Orientación' },
-                { src: ambientImg, label: 'Integración Morfológica con el Entorno' }
+                { src: currentProjectImg, label: 'Boceto e Idea Volumétrica' },
+                { src: altProjectImg, label: 'Dibujo de Ejes y Luz' },
+                { src: ambientImg, label: 'Idea de Implantación y Entorno' },
+                { src: isZdenka ? 'assets/ESDENKA/4.jpg' : currentProjectImg, label: 'Esquema Espacial Interior' }
             ]
         },
-        'bocetos': {
-            name: 'Bocetos',
-            badge: 'BOCETOS Y ESQUEMAS',
+        'area-tecnica': {
+            name: 'Área Técnica',
+            badge: 'ÁREA TÉCNICA · PLANOS, LUGAR Y VISTAS',
+            description: 'Desarrollo técnico integral que articula planimetría arquitectónica, estudio de implantación en el lugar, orientación solar, visuales estratégicas y especificaciones constructivas.',
+            lugar: currentProjectTitle.toUpperCase().includes('JACARANDÁ') ? 'Cochabamba, Bolivia' : 'La Paz, Bolivia',
+            vistas: 'Visuales panorámicas e iluminación natural controlada',
+            planosResumen: 'Plantas arquitectónicas, cortes bioclimáticos y elevaciones',
             images: [
-                { src: currentProjectImg, label: 'Boceto Inicial de Masas' },
-                { src: altProjectImg, label: 'Esquema de Transición Espacial' },
-                { src: ambientImg, label: 'Trazo Morfológico y Sombras' }
+                { src: altProjectImg, label: 'Planta y Elevación Técnica' },
+                { src: currentProjectImg, label: 'Emplazamiento y Lugar' },
+                { src: ambientImg, label: 'Vistas y Orientación Solar' },
+                { src: isZdenka ? 'assets/ESDENKA/3.jpg' : altProjectImg, label: 'Corte Constructivo y Terrazas' }
             ]
         },
-        'planos': {
-            name: 'Planos',
-            badge: 'PLANOS Y CORTES TÉCNICOS',
-            images: [
-                { src: altProjectImg, label: 'Planta Arquitectónica General' },
-                { src: currentProjectImg, label: 'Corte Transversal Bioclimático' },
-                { src: ambientImg, label: 'Elevación y Detalle de Fachada' }
-            ]
-        },
-        'renders': {
-            name: 'Renders',
-            badge: 'RENDERS FOTORREALISTAS',
-            exterior: exteriorRenderImages,
-            interior: interiorRenderImages,
-            images: [
-                ...exteriorRenderImages.map(img => ({ src: img.src, label: `${img.label} (Exterior)` })),
-                ...interiorRenderImages.map(img => ({ src: img.src, label: `${img.label} (Interior)` }))
-            ]
-        },
-        'preparacion-terreno': {
-            name: 'Preparación del terreno',
-            badge: 'PREPARACIÓN Y MOVIMIENTO DE TIERRAS',
-            images: [
-                { src: currentProjectImg, label: 'Topografía y Nivelación' },
-                { src: altProjectImg, label: 'Replanteo y Excavación de Cimientos' },
-                { src: ambientImg, label: 'Consolidación de Subrasante' }
-            ]
-        },
-        'ejecucion': {
-            name: 'Ejecución',
-            badge: 'EJECUCIÓN DE OBRA IN SITU',
-            images: [
-                { src: altProjectImg, label: 'Estructura de Hormigón Armado' },
-                { src: currentProjectImg, label: 'Vaciado de Losas y Encofrados' },
-                { src: ambientImg, label: 'Instalaciones Técnicas y Acabados' }
-            ]
-        },
-        'portafolio': {
-            name: 'Portafolio',
-            badge: 'PORTAFOLIO ARQUITECTÓNICO',
-            images: [
-                { src: currentProjectImg, label: 'Vista Emblemática Obra Terminada' },
-                { src: altProjectImg, label: 'Perspectiva Arquitectónica Cenital' },
-                { src: ambientImg, label: 'Detalles Constructivos y Texturas' }
-            ]
+        'el-proyecto': {
+            name: 'El Proyecto',
+            badge: 'EL PROYECTO · RENDERS',
+            description: 'La arquitectura como silencio habitable: volúmenes que dialogan con la luz de la altura, materialidad cálida que acoge el paso del tiempo y espacios pensados para permanecer.',
+            images: unifiedRenders
         }
     };
 
-    // Update Project Title in Ficha Técnica
+    // Update Project Title in Ficha Técnica & Cover Overlay
     const projectTitleEl = document.getElementById('stageProjectTitle');
-    if (projectTitleEl) {
-        projectTitleEl.textContent = currentProjectTitle;
-    }
+    if (projectTitleEl) projectTitleEl.textContent = currentProjectTitle;
+    const coverTitleEl = document.getElementById('coverProjectTitle');
+    if (coverTitleEl) coverTitleEl.textContent = currentProjectTitle;
 
     // Adaptive technical sheet data based on selected project
     if (currentProjectTitle.toUpperCase().includes('TORRE CAMILA')) {
@@ -919,27 +1049,23 @@ function initStageDetailSection() {
         if (tInicio) tInicio.textContent = '2021';
         const tConclusion = document.getElementById('techConclusion');
         if (tConclusion) tConclusion.textContent = '2024';
+        const coverMetaEl = document.getElementById('coverProjectMeta');
+        if (coverMetaEl) coverMetaEl.textContent = 'La Paz, Bolivia · 2024 · 14.250 m²';
     }
 
-    let activeStageKey = 'renders';
-    let renderSubfilter = 'all'; // 'all', 'exterior', 'interior'
+    let activeStageKey = 'el-proyecto';
 
     const badgeLabel = document.getElementById('stageBadgeLabel');
+    const narrativeDesc = document.getElementById('stageNarrativeDesc');
+    const techHighlights = document.getElementById('stageTechHighlights');
+    const techLugar = document.getElementById('techLugar');
+    const techVistas = document.getElementById('techVistas');
+    const techPlanosResumen = document.getElementById('techPlanosResumen');
+    const fichaTecnicaPanel = document.getElementById('stageFichaTecnicaPanel');
+    const galleryCountEl = document.getElementById('stageGalleryCount');
     const tabBtns = document.querySelectorAll('.stage-tab-btn');
     const deepNavItems = document.querySelectorAll('.deep-nav-item[data-stage]');
-    const renderSubfilterNav = document.getElementById('renderSubfilterNav');
-    const renderSubfilterBtns = document.querySelectorAll('.render-subfilter-btn');
-    const bocetosContainer = document.getElementById('bocetosProposalContainer');
-    const masonryContainer = document.getElementById('stageMasonryGallery');
-    const stageGrid = document.getElementById('stageDetailGrid');
-
-    // Fullscreen Gallery Grid Modal elements
-    const fullscreenModal = document.getElementById('galeriaFullscreen');
-    const fullscreenBody = document.getElementById('fullscreenGalleryBody');
-    const fullscreenGrid = document.getElementById('fullscreenGalleryGrid');
-    const fullscreenClose = document.getElementById('fullscreenGalleryClose');
-    const fullscreenProjectEl = document.getElementById('fullscreenGalleryProject');
-    const fullscreenStageEl = document.getElementById('fullscreenGalleryStage');
+    const galleryContainer = document.getElementById('stageSquareMosaicGallery');
 
     // Lightbox modal elements & carousel state
     const lightboxModal = document.getElementById('galeriaLightbox');
@@ -953,56 +1079,6 @@ function initStageDetailSection() {
     let lightboxImages = [];
     let currentLightboxIndex = 0;
     let touchStartX = 0;
-
-    function openFullscreenGallery(images) {
-        if (!fullscreenModal || !fullscreenGrid || !images || !images.length) {
-            openLightbox(images, 0);
-            return;
-        }
-        const stageData = stageGalleries[activeStageKey] || stageGalleries['renders'];
-        let stageLabel = (stageData.name || 'Galería').toUpperCase();
-        if (activeStageKey === 'renders' && renderSubfilter !== 'all') {
-            stageLabel += ` — ${renderSubfilter.toUpperCase()}`;
-        }
-        if (fullscreenProjectEl) fullscreenProjectEl.textContent = currentProjectTitle;
-        if (fullscreenStageEl) fullscreenStageEl.textContent = stageLabel;
-
-        fullscreenGrid.innerHTML = '';
-        images.forEach((item, index) => {
-            const card = document.createElement('div');
-            card.className = 'fullscreen-gallery-card';
-            card.innerHTML = `<img src="${item.src}" alt="Imagen de galería" loading="lazy" onerror="this.src='assets/fondo.jpg'">`;
-            card.addEventListener('click', (e) => {
-                e.stopPropagation();
-                openLightbox(images, index);
-            });
-            fullscreenGrid.appendChild(card);
-        });
-
-        fullscreenModal.classList.add('active');
-        fullscreenModal.setAttribute('aria-hidden', 'false');
-        document.body.style.overflow = 'hidden';
-    }
-
-    function closeFullscreenGallery() {
-        if (!fullscreenModal) return;
-        fullscreenModal.classList.remove('active');
-        fullscreenModal.setAttribute('aria-hidden', 'true');
-        if (!lightboxModal || !lightboxModal.classList.contains('active')) {
-            document.body.style.overflow = '';
-        }
-    }
-
-    if (fullscreenClose) {
-        fullscreenClose.addEventListener('click', closeFullscreenGallery);
-    }
-    if (fullscreenBody) {
-        fullscreenBody.addEventListener('click', (e) => {
-            if (e.target === fullscreenBody || e.target === fullscreenGrid) {
-                closeFullscreenGallery();
-            }
-        });
-    }
 
     function updateLightboxSlide() {
         if (!lightboxImg || !lightboxImages.length) return;
@@ -1038,14 +1114,10 @@ function initStageDetailSection() {
         if (!lightboxModal) return;
         lightboxModal.classList.remove('active');
         lightboxModal.setAttribute('aria-hidden', 'true');
-        if (!fullscreenModal || !fullscreenModal.classList.contains('active')) {
-            document.body.style.overflow = '';
-        }
+        document.body.style.overflow = '';
     }
 
-    if (lightboxClose) {
-        lightboxClose.addEventListener('click', closeLightbox);
-    }
+    if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
     if (lightboxPrev) {
         lightboxPrev.addEventListener('click', (e) => {
             e.stopPropagation();
@@ -1084,183 +1156,60 @@ function initStageDetailSection() {
             if (e.key === 'Escape') closeLightbox();
             else if (e.key === 'ArrowLeft') showLightboxImage(currentLightboxIndex - 1);
             else if (e.key === 'ArrowRight') showLightboxImage(currentLightboxIndex + 1);
-            return;
-        }
-        if (fullscreenModal && fullscreenModal.classList.contains('active') && e.key === 'Escape') {
-            closeFullscreenGallery();
         }
     });
 
-    function getCurrentImages() {
-        if (activeStageKey === 'renders') {
-            if (renderSubfilter === 'exterior') return stageGalleries.renders.exterior;
-            if (renderSubfilter === 'interior') return stageGalleries.renders.interior;
-            return stageGalleries.renders.images;
-        }
-        const stageData = stageGalleries[activeStageKey] || stageGalleries['renders'];
-        return stageData.images || [];
-    }
-
-    // Dynamic Single Hero Image with Hover "ABRIR GALERÍA" -> Fullscreen Gallery
-    function renderMasonryGallery() {
-        if (!masonryContainer) return;
-        const images = getCurrentImages();
-        masonryContainer.innerHTML = '';
-
-        // Configure Layout Mode according to stage
-        if (stageGrid) {
-            stageGrid.classList.remove('mode-visual-heavy', 'mode-idea-fuerza', 'mode-ejecucion');
-            if (activeStageKey === 'renders' || activeStageKey === 'planos' || activeStageKey === 'bocetos') {
-                stageGrid.classList.add('mode-visual-heavy');
-            } else if (activeStageKey === 'idea-fuerza') {
-                stageGrid.classList.add('mode-idea-fuerza');
-            } else if (activeStageKey === 'ejecucion' || activeStageKey === 'preparacion-terreno') {
-                stageGrid.classList.add('mode-ejecucion');
-            }
-        }
-
-        const stageData = stageGalleries[activeStageKey] || stageGalleries['renders'];
-        if (badgeLabel) {
-            badgeLabel.textContent = stageData.badge || 'GALERÍA DE PROYECTO';
-        }
-
-        if (!images.length) return;
-
-        const heroItem = images[0];
-        const itemEl = document.createElement('div');
-        itemEl.className = 'galeria-item img-completa galeria-hero-trigger';
-        itemEl.setAttribute('role', 'button');
-        itemEl.setAttribute('tabindex', '0');
-        itemEl.setAttribute('aria-label', 'Abrir galería completa');
-        itemEl.innerHTML = `
-            <img src="${heroItem.src}" alt="Vista principal del proyecto" onerror="this.src='assets/fondo.jpg'">
-            <div class="galeria-hover-overlay">
-                <span class="galeria-hover-btn">
-                    <i class="fas fa-th"></i> ABRIR GALERÍA
-                </span>
-            </div>
-        `;
-
-        itemEl.addEventListener('click', () => {
-            openFullscreenGallery(images);
-        });
-        itemEl.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                openFullscreenGallery(images);
-            }
-        });
-
-        masonryContainer.appendChild(itemEl);
-    }
-
-    function selectStage(stageKey, scrollToSection = false, specificSubfilter = null) {
-        if (!stageGalleries[stageKey]) return;
+    function selectStage(stageKey, scrollToSection = false) {
+        if (!stageDataMap[stageKey]) return;
         activeStageKey = stageKey;
+        const stageData = stageDataMap[stageKey];
 
-        if (specificSubfilter) {
-            renderSubfilter = specificSubfilter;
-            renderSubfilterBtns.forEach(b => {
-                if (b.getAttribute('data-sub') === specificSubfilter) {
-                    b.classList.add('active');
-                } else {
-                    b.classList.remove('active');
-                }
-            });
+        if (badgeLabel) badgeLabel.textContent = stageData.badge;
+        if (narrativeDesc) narrativeDesc.textContent = stageData.description;
+        if (galleryCountEl) galleryCountEl.textContent = `${stageData.images.length} IMÁGENES`;
+
+        // Área Técnica: mostrar Lugar, Vistas, Planos y Ficha Técnica conservada
+        const isTech = stageKey === 'area-tecnica';
+        if (techHighlights) techHighlights.style.display = isTech ? 'flex' : 'none';
+        if (isTech) {
+            if (techLugar) techLugar.textContent = stageData.lugar || 'La Paz, Bolivia';
+            if (techVistas) techVistas.textContent = stageData.vistas || '';
+            if (techPlanosResumen) techPlanosResumen.textContent = stageData.planosResumen || '';
         }
+        if (fichaTecnicaPanel) fichaTecnicaPanel.classList.toggle('show', isTech);
 
-        // Toggle Renders Sub-filter (exterior / interior)
-        if (renderSubfilterNav) {
-            if (stageKey === 'renders') {
-                renderSubfilterNav.classList.add('show');
-            } else {
-                renderSubfilterNav.classList.remove('show');
-            }
-        }
-
-        // Toggle Bocetos Proposal Presentation Container
-        if (bocetosContainer) {
-            if (stageKey === 'bocetos' || stageKey === 'idea-fuerza') {
-                bocetosContainer.classList.add('show');
-            } else {
-                bocetosContainer.classList.remove('show');
-            }
-        }
-
-        // Update tabs active state
         tabBtns.forEach(btn => {
-            if (btn.getAttribute('data-stage') === stageKey) {
-                btn.classList.add('active');
-            } else {
-                btn.classList.remove('active');
-            }
+            btn.classList.toggle('active', btn.getAttribute('data-stage') === stageKey);
         });
 
-        renderMasonryGallery();
+        // Todas las 3 vistas usan exactamente el mismo componente de galería (cuadrado + mosaico)
+        renderSquareMosaicGallery({
+            container: galleryContainer,
+            images: stageData.images,
+            onOpenLightbox: openLightbox
+        });
 
         if (scrollToSection) {
             stageSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
     }
 
-    // Direct Sub-links from the Segmented Grid Renders Tile (EXTERIOR / INTERIOR)
-    document.querySelectorAll('.tile-sublink').forEach(link => {
-        link.addEventListener('click', (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            const stage = link.getAttribute('data-stage') || 'renders';
-            const sub = link.getAttribute('data-sub') || 'all';
-            selectStage(stage, true, sub);
-        });
-    });
-
-    document.querySelectorAll('.tile-main-link').forEach(link => {
-        link.addEventListener('click', (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            const stage = link.getAttribute('data-stage') || 'renders';
-            selectStage(stage, true, 'all');
-        });
-    });
-
-    // Render subfilter clicks (TODOS, EXTERIOR, INTERIOR)
-    renderSubfilterBtns.forEach(btn => {
-        btn.addEventListener('click', (e) => {
-            e.preventDefault();
-            renderSubfilterBtns.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            renderSubfilter = btn.getAttribute('data-sub') || 'all';
-            renderMasonryGallery();
-        });
-    });
-
-    // Stage Tab buttons
     tabBtns.forEach(btn => {
         btn.addEventListener('click', (e) => {
             e.preventDefault();
-            const stage = btn.getAttribute('data-stage');
-            selectStage(stage, false);
+            selectStage(btn.getAttribute('data-stage'), false);
         });
     });
 
-    // Fragmented Image Nav Items (clicking opens and scrolls to the dynamic section)
     deepNavItems.forEach(item => {
-        // If this item contains sublinks, handle click on parent tile
         item.addEventListener('click', (e) => {
-            if (e.target.closest('.tile-sublink') || e.target.closest('.tile-main-link')) {
-                return; // Handled specifically
-            }
             e.preventDefault();
-            const stage = item.getAttribute('data-stage');
-            selectStage(stage, true);
+            selectStage(item.getAttribute('data-stage'), true);
         });
     });
 
-    // Initialize initial stage
-    const initialStage = (window.location.hash && stageGalleries[window.location.hash.replace('#', '').toLowerCase()])
-        ? window.location.hash.replace('#', '').toLowerCase()
-        : 'renders';
-
+    const hashStage = window.location.hash ? window.location.hash.replace('#', '').toLowerCase() : '';
+    const initialStage = stageDataMap[hashStage] ? hashStage : 'el-proyecto';
     selectStage(initialStage, !!window.location.hash);
 }
 document.addEventListener('DOMContentLoaded', initStageDetailSection);
