@@ -3411,10 +3411,11 @@ main, .page-content { flex: 1 0 auto; }
 .obra-book-shell {
     width: 100%;
     max-width: 1180px;
+    height: min(92vh, 740px);
     max-height: 94vh;
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 14px;
 }
 .obra-book-topbar {
     display: flex;
@@ -3422,6 +3423,9 @@ main, .page-content { flex: 1 0 auto; }
     justify-content: space-between;
     gap: 16px;
     color: #FFFFFF;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 5;
 }
 .obra-book-topbar-meta {
     display: flex;
@@ -3471,12 +3475,18 @@ main, .page-content { flex: 1 0 auto; }
     flex: 1 1 auto;
     min-height: 0;
     display: flex;
+    align-items: stretch;
+    position: relative;
+    padding: 0 54px;
+    overflow: hidden;
+    z-index: 2;
 }
 .obra-book-spread {
     position: relative;
     width: 100%;
-    min-height: 520px;
-    max-height: calc(94vh - 130px);
+    min-height: 0;
+    height: 100%;
+    max-height: 100%;
     background: #FCFBF9;
     color: #222222;
     border-radius: 6px;
@@ -3486,6 +3496,38 @@ main, .page-content { flex: 1 0 auto; }
     overflow: hidden;
     transform-origin: center center;
     transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.26s ease;
+}
+.book-edge-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 8;
+    width: 42px;
+    height: 56px;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.12);
+    color: #FFFFFF;
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
+}
+.book-edge-prev {
+    left: 2px;
+}
+.book-edge-next {
+    right: 2px;
+}
+.book-edge-btn:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.26);
+    transform: translateY(-50%) scale(1.05);
+}
+.book-edge-btn:disabled {
+    opacity: 0.22;
+    cursor: not-allowed;
 }
 .obra-book-spread.turning-next {
     transform: rotateY(-4deg) scale(0.985);
@@ -3527,7 +3569,8 @@ main, .page-content { flex: 1 0 auto; }
 
 .book-main-photo {
     width: 100%;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 16 / 10;
+    max-height: 360px;
     border-radius: 4px;
     overflow: hidden;
     background: #E4E4E4;
@@ -3777,6 +3820,9 @@ main, .page-content { flex: 1 0 auto; }
     align-items: center;
     justify-content: space-between;
     gap: 14px;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 12;
 }
 .book-nav-btn {
     display: inline-flex;
@@ -3831,6 +3877,12 @@ main, .page-content { flex: 1 0 auto; }
 }
 
 @media (max-width: 900px) {
+    .obra-book-viewport {
+        padding: 0;
+    }
+    .book-edge-btn {
+        display: none;
+    }
     .obra-magazine-card,
     .obra-magazine-card:nth-child(even) {
         grid-template-columns: 1fr;
@@ -4071,11 +4123,17 @@ main, .page-content { flex: 1 0 auto; }
 }
 
 /* --- TRAYECTORIA: INSTITUCIONAL + PREMIOS Y RECONOCIMIENTOS --- */
-.trayectoria-institutional-desc {
-    max-width: 680px;
-    margin: 18px auto 0;
-    font-size: 0.92rem;
-    line-height: 1.75;
+.sommet-logo p.trayectoria-institutional-desc {
+    max-width: 620px;
+    margin: 24px auto 0;
+    padding: 18px 20px 0;
+    border-top: 1px solid #eaeaea;
+    font-family: var(--font-body, 'Inter', sans-serif);
+    font-size: 0.96rem;
+    line-height: 1.8;
+    letter-spacing: 0.015em;
+    text-transform: none;
+    text-align: center;
     color: #555;
     font-weight: 300;
 }
@@ -4262,14 +4320,13 @@ main, .page-content { flex: 1 0 auto; }
 
 /* --- CONTACTOS: REDES SOCIALES --- */
 .contact-socials-section {
-    max-width: 900px;
-    margin: 56px auto 0;
-    padding-top: 40px;
-    border-top: 1px solid #e5e5e5;
+    max-width: 620px;
+    margin: 30px auto 52px;
+    padding-top: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 18px;
+    gap: 14px;
 }
 
 .contact-socials-label {

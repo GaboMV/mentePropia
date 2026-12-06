@@ -1125,11 +1125,9 @@ function initStageDetailSection() {
         }
     };
 
-    // Update Project Title in Ficha Técnica & Cover Overlay
+    // Update Project Title in Stage Narrative Header
     const projectTitleEl = document.getElementById('stageProjectTitle');
     if (projectTitleEl) projectTitleEl.textContent = currentProjectTitle;
-    const coverTitleEl = document.getElementById('coverProjectTitle');
-    if (coverTitleEl) coverTitleEl.textContent = currentProjectTitle;
 
     // Adaptive technical sheet data based on selected project
     if (currentProjectTitle.toUpperCase().includes('TORRE CAMILA')) {
@@ -1145,8 +1143,6 @@ function initStageDetailSection() {
         if (tInicio) tInicio.textContent = '2021';
         const tConclusion = document.getElementById('techConclusion');
         if (tConclusion) tConclusion.textContent = '2024';
-        const coverMetaEl = document.getElementById('coverProjectMeta');
-        if (coverMetaEl) coverMetaEl.textContent = 'La Paz, Bolivia · 2024 · 14.250 m²';
     }
 
     let activeStageKey = 'el-proyecto';
@@ -1350,12 +1346,15 @@ function initObrasJournal() {
     const paginationEl = document.getElementById('bookPagination');
     const prevBtn = document.getElementById('bookPrevBtn');
     const nextBtn = document.getElementById('bookNextBtn');
+    const spreadPrevBtn = document.getElementById('bookSpreadPrev');
+    const spreadNextBtn = document.getElementById('bookSpreadNext');
     const closeBtn = document.getElementById('obraBookClose');
 
     let currentObra = null;
     let currentPages = [];
     let currentPageIdx = 0;
     let touchStartX = 0;
+    let turnTimer = null;
 
     function getPhaseMeta(key) {
         return OBRAS_PHASES_META.find(p => p.key === key) || OBRAS_PHASES_META[0];
@@ -1420,10 +1419,18 @@ function initObrasJournal() {
         if (!currentObra || !currentPages.length) return;
 
         if (direction && spreadEl) {
+            if (turnTimer) clearTimeout(turnTimer);
+            spreadEl.classList.remove('turning-next', 'turning-prev');
             const turnClass = direction === 'next' ? 'turning-next' : 'turning-prev';
             spreadEl.classList.add(turnClass);
-            setTimeout(() => spreadEl.classList.remove(turnClass), 180);
+            turnTimer = setTimeout(() => {
+                spreadEl.classList.remove('turning-next', 'turning-prev');
+            }, 220);
         }
+
+        if (pageLeftEl) pageLeftEl.scrollTop = 0;
+        if (pageRightEl) pageRightEl.scrollTop = 0;
+        if (spreadEl) spreadEl.scrollTop = 0;
 
         const page = currentPages[currentPageIdx];
         const total = currentPages.length;
@@ -1506,8 +1513,12 @@ function initObrasJournal() {
             `;
         }
 
-        if (prevBtn) prevBtn.disabled = currentPageIdx === 0;
-        if (nextBtn) nextBtn.disabled = currentPageIdx === total - 1;
+        const atStart = currentPageIdx === 0;
+        const atEnd = currentPageIdx >= total - 1;
+        if (prevBtn) prevBtn.disabled = atStart;
+        if (nextBtn) nextBtn.disabled = atEnd;
+        if (spreadPrevBtn) spreadPrevBtn.disabled = atStart;
+        if (spreadNextBtn) spreadNextBtn.disabled = atEnd;
 
         if (paginationEl) {
             paginationEl.innerHTML = currentPages.map((p, idx) => `
@@ -1589,22 +1600,25 @@ function initObrasJournal() {
         listEl.appendChild(card);
     });
 
-    if (prevBtn) {
-        prevBtn.addEventListener('click', () => {
-            if (currentPageIdx > 0) {
-                currentPageIdx--;
-                renderBookPage('prev');
-            }
-        });
+    function stepBookPage(delta) {
+        const targetIdx = currentPageIdx + delta;
+        if (targetIdx < 0 || targetIdx >= currentPages.length) return;
+        currentPageIdx = targetIdx;
+        renderBookPage(delta > 0 ? 'next' : 'prev');
     }
-    if (nextBtn) {
-        nextBtn.addEventListener('click', () => {
-            if (currentPageIdx < currentPages.length - 1) {
-                currentPageIdx++;
-                renderBookPage('next');
-            }
+
+    [prevBtn, spreadPrevBtn].forEach(btn => {
+        if (btn) btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            stepBookPage(-1);
         });
-    }
+    });
+    [nextBtn, spreadNextBtn].forEach(btn => {
+        if (btn) btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            stepBookPage(1);
+        });
+    });
     if (closeBtn) closeBtn.addEventListener('click', closeObraBook);
     modalEl.addEventListener('click', (e) => {
         if (e.target === modalEl) closeObraBook();
