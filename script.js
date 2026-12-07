@@ -859,99 +859,86 @@ function initDayNightVideo() {
 document.addEventListener('DOMContentLoaded', initDayNightVideo);
 
 // ==========================================================================
-// 7. REUSABLE SQUARE + MOSAIC GALLERY COMPONENT & 3-BLOCK PROJECT DETAIL
+// 7. REUSABLE SINGLE-IMAGE CAROUSEL GALLERY & 2-COLUMN EDITORIAL DETAIL
 // ==========================================================================
 
 /**
- * Componente reutilizable de galería:
- * Un bloque cuadrado grande a la izquierda (imagen destacada con flechas de navegación)
- * y una cuadrícula de mosaicos a la derecha con las demás imágenes.
+ * Componente reutilizable de galería en carrusel de una sola imagen:
+ * Muestra una imagen destacada a la izquierda con flechas para pasar entre slides;
+ * al hacer clic sobre la imagen se abre la galería completa en lightbox.
  */
-function renderSquareMosaicGallery({ container, images, onOpenLightbox }) {
+function renderSingleCarouselGallery({ container, images, taglineEl, defaultTagline = 'DEL INTERIOR A LO EXTERIOR', onOpenLightbox }) {
     if (!container) return;
     container.innerHTML = '';
     if (!images || !images.length) return;
 
     let activeIndex = 0;
-    const isSingle = images.length === 1;
-    container.classList.toggle('single-item', isSingle);
 
-    // Bloque cuadrado grande a la izquierda
-    const featured = document.createElement('div');
-    featured.className = 'mosaic-featured';
-    featured.innerHTML = `
-        <img src="${images[0].src}" alt="Imagen destacada" onerror="this.src='assets/fondo.jpg'">
+    const sliderBox = document.createElement('div');
+    sliderBox.className = 'stage-slider-container';
+    sliderBox.innerHTML = `
+        <div class="stage-slider-track" role="button" tabindex="0" aria-label="Abrir galería completa">
+            <img src="${images[0].src}" alt="${images[0].label || 'Vista arquitectónica'}" class="stage-gallery-img" onerror="this.src='assets/fondo.jpg'">
+        </div>
         ${images.length > 1 ? `
-            <button type="button" class="mosaic-nav-btn mosaic-prev" aria-label="Imagen anterior"><i class="fas fa-chevron-left"></i></button>
-            <button type="button" class="mosaic-nav-btn mosaic-next" aria-label="Imagen siguiente"><i class="fas fa-chevron-right"></i></button>
+            <button type="button" class="slider-arrow slider-prev" aria-label="Imagen anterior"><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="slider-arrow slider-next" aria-label="Imagen siguiente"><i class="fas fa-chevron-right"></i></button>
         ` : ''}
-        <button type="button" class="mosaic-expand-btn" aria-label="Ampliar galería"><i class="fas fa-expand"></i></button>
+        <span class="slider-counter">1 / ${images.length}</span>
     `;
 
-    const featuredImg = featured.querySelector('img');
-    const prevBtn = featured.querySelector('.mosaic-prev');
-    const nextBtn = featured.querySelector('.mosaic-next');
-    const expandBtn = featured.querySelector('.mosaic-expand-btn');
+    const track = sliderBox.querySelector('.stage-slider-track');
+    const imgEl = sliderBox.querySelector('.stage-gallery-img');
+    const prevBtn = sliderBox.querySelector('.slider-prev');
+    const nextBtn = sliderBox.querySelector('.slider-next');
+    const counterEl = sliderBox.querySelector('.slider-counter');
 
-    let tilesContainer = null;
-    if (!isSingle) {
-        tilesContainer = document.createElement('div');
-        tilesContainer.className = 'mosaic-tiles' + (images.length > 5 ? ' mosaic-dense' : '');
-    }
-
-    function setActive(index) {
-        activeIndex = (index + images.length) % images.length;
-        featuredImg.src = images[activeIndex].src;
-        if (tilesContainer) {
-            tilesContainer.querySelectorAll('.mosaic-tile').forEach(tile => {
-                const tileIdx = parseInt(tile.getAttribute('data-index'), 10);
-                tile.classList.toggle('active', tileIdx === activeIndex);
-            });
+    function updateSlide(nextIndex) {
+        activeIndex = (nextIndex + images.length) % images.length;
+        const current = images[activeIndex];
+        imgEl.style.opacity = '0.35';
+        imgEl.src = current.src;
+        imgEl.alt = current.label || 'Vista arquitectónica';
+        requestAnimationFrame(() => {
+            imgEl.style.opacity = '1';
+        });
+        if (counterEl) {
+            counterEl.textContent = `${activeIndex + 1} / ${images.length}`;
+        }
+        if (taglineEl) {
+            taglineEl.textContent = current.label || defaultTagline;
         }
     }
 
     if (prevBtn) {
         prevBtn.addEventListener('click', (e) => {
             e.stopPropagation();
-            setActive(activeIndex - 1);
+            updateSlide(activeIndex - 1);
         });
     }
     if (nextBtn) {
         nextBtn.addEventListener('click', (e) => {
             e.stopPropagation();
-            setActive(activeIndex + 1);
+            updateSlide(activeIndex + 1);
         });
     }
-    if (expandBtn) {
-        expandBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
+    if (track) {
+        track.addEventListener('click', () => {
             if (onOpenLightbox) onOpenLightbox(images, activeIndex);
         });
-    }
-    featured.addEventListener('click', () => {
-        if (onOpenLightbox) onOpenLightbox(images, activeIndex);
-    });
-
-    container.appendChild(featured);
-
-    if (tilesContainer) {
-        images.forEach((item, idx) => {
-            if (idx === 0 && images.length > 5) return; // keep featured slot + clean 3x4 or 3x3 mosaic of remaining
-            const tile = document.createElement('div');
-            tile.className = 'mosaic-tile' + (idx === activeIndex ? ' active' : '');
-            tile.setAttribute('data-index', String(idx));
-            tile.innerHTML = `<img src="${item.src}" alt="Mosaico de galería" loading="lazy" onerror="this.src='assets/fondo.jpg'">`;
-            tile.addEventListener('click', () => {
-                if (idx === activeIndex && onOpenLightbox) {
-                    onOpenLightbox(images, idx);
-                } else {
-                    setActive(idx);
-                }
-            });
-            tilesContainer.appendChild(tile);
+        track.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                if (onOpenLightbox) onOpenLightbox(images, activeIndex);
+            }
         });
-        container.appendChild(tilesContainer);
     }
+
+    if (taglineEl) {
+        taglineEl.textContent = images[0].label || defaultTagline;
+    }
+
+    container.appendChild(sliderBox);
 }
 
 /**
@@ -1149,15 +1136,14 @@ function initStageDetailSection() {
 
     const badgeLabel = document.getElementById('stageBadgeLabel');
     const narrativeDesc = document.getElementById('stageNarrativeDesc');
-    const techHighlights = document.getElementById('stageTechHighlights');
     const techLugar = document.getElementById('techLugar');
     const techVistas = document.getElementById('techVistas');
     const techPlanosResumen = document.getElementById('techPlanosResumen');
     const fichaTecnicaPanel = document.getElementById('stageFichaTecnicaPanel');
-    const galleryCountEl = document.getElementById('stageGalleryCount');
+    const taglineEl = document.getElementById('stageSlideTagline');
     const tabBtns = document.querySelectorAll('.stage-tab-btn');
     const deepNavItems = document.querySelectorAll('.deep-nav-item[data-stage]');
-    const galleryContainer = document.getElementById('stageSquareMosaicGallery');
+    const galleryContainer = document.getElementById('stageCarouselGallery');
     const lightbox = createLightboxController();
 
     function selectStage(stageKey, scrollToSection = false) {
@@ -1165,13 +1151,11 @@ function initStageDetailSection() {
         activeStageKey = stageKey;
         const stageData = stageDataMap[stageKey];
 
-        if (badgeLabel) badgeLabel.textContent = stageData.badge;
+        if (badgeLabel) badgeLabel.textContent = stageData.name.toUpperCase();
         if (narrativeDesc) narrativeDesc.textContent = stageData.description;
-        if (galleryCountEl) galleryCountEl.textContent = `${stageData.images.length} IMÁGENES`;
 
-        // Área Técnica: mostrar Lugar, Vistas, Planos y Ficha Técnica conservada
+        // Área Técnica: mostrar Lugar, Vistas, Planos y Ficha Técnica en la columna derecha
         const isTech = stageKey === 'area-tecnica';
-        if (techHighlights) techHighlights.style.display = isTech ? 'flex' : 'none';
         if (isTech) {
             if (techLugar) techLugar.textContent = stageData.lugar || 'La Paz, Bolivia';
             if (techVistas) techVistas.textContent = stageData.vistas || '';
@@ -1183,10 +1167,12 @@ function initStageDetailSection() {
             btn.classList.toggle('active', btn.getAttribute('data-stage') === stageKey);
         });
 
-        // Todas las 3 vistas usan exactamente el mismo componente de galería (cuadrado + mosaico)
-        renderSquareMosaicGallery({
+        // Las 3 vistas comparten la misma disposición de carrusel de 1 imagen + descripción a la derecha
+        renderSingleCarouselGallery({
             container: galleryContainer,
             images: stageData.images,
+            taglineEl,
+            defaultTagline: 'DEL INTERIOR A LO EXTERIOR',
             onOpenLightbox: lightbox.open
         });
 
@@ -1847,21 +1833,24 @@ function initConcursoDetailSection() {
     const params = new URLSearchParams(window.location.search);
     const imgSrc = params.get('img') || 'assets/PROJECT2.png';
     const title = params.get('title') || 'PARQUE URBANO NUBE';
+    const meta = params.get('meta') || '2025 | SC';
     const altImg = imgSrc.includes('PROJECT2') ? 'assets/PROJECT1.png' : 'assets/PROJECT2.png';
 
     const titleEl = document.getElementById('concursoTitle');
     const badgeEl = document.getElementById('concursoBadgeLabel');
     const descEl = document.getElementById('concursoDesc');
-    const countEl = document.getElementById('concursoGalleryCount');
-    const galleryContainer = document.getElementById('concursoSquareMosaicGallery');
+    const metaInfoEl = document.getElementById('concursoMetaInfo');
+    const taglineEl = document.getElementById('concursoSlideTagline');
+    const galleryContainer = document.getElementById('concursoCarouselGallery');
     const tabBtns = document.querySelectorAll('[data-concurso-stage]');
 
     if (titleEl) titleEl.textContent = title;
+    if (metaInfoEl) metaInfoEl.textContent = meta;
     document.title = `ARQELA | ${title}`;
 
     const concursoStages = {
         'idea-fuerza': {
-            badge: 'IDEA FUERZA · CONCEPTO DE CONCURSO',
+            badge: 'IDEA FUERZA',
             desc: 'Estrategia conceptual del concurso: respuesta bioclimática al contexto urbano, esquemas de implantación, lectura paisajística y diagramas de intención arquitectónica.',
             images: [
                 { src: imgSrc, label: 'Diagrama Principal de Idea Fuerza' },
@@ -1871,7 +1860,7 @@ function initConcursoDetailSection() {
             ]
         },
         'planos': {
-            badge: 'PLANOS · PLANIMETRÍA DE CONCURSO',
+            badge: 'PLANOS',
             desc: 'Documentación técnica presentada al certamen: plantas de conjunto, zonificación programática, cortes longitudinales, secciones constructivas y láminas de detalle.',
             images: [
                 { src: altImg, label: 'Planta General de Concurso' },
@@ -1888,16 +1877,17 @@ function initConcursoDetailSection() {
         const data = concursoStages[stageKey] || concursoStages['idea-fuerza'];
         if (badgeEl) badgeEl.textContent = data.badge;
         if (descEl) descEl.textContent = data.desc;
-        if (countEl) countEl.textContent = `${data.images.length} IMÁGENES`;
 
         document.querySelectorAll('.stage-tab-btn[data-concurso-stage]').forEach(btn => {
             btn.classList.toggle('active', btn.getAttribute('data-concurso-stage') === stageKey);
         });
 
-        // Reutiliza exactamente el mismo componente de galería cuadrado + mosaico
-        renderSquareMosaicGallery({
+        // Reutiliza exactamente el mismo componente de carrusel de 1 imagen
+        renderSingleCarouselGallery({
             container: galleryContainer,
             images: data.images,
+            taglineEl,
+            defaultTagline: 'IDEA FUERZA · CONCURSO',
             onOpenLightbox: lightbox.open
         });
 

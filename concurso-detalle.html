@@ -105,7 +105,7 @@
             </div>
         </div>
 
-        <!-- Detalle del Concurso (reutiliza el mismo componente de galería cuadrado + mosaico) -->
+        <!-- Detalle del Concurso (Misma disposición editorial 2 columnas: Imagen carrusel izquierda + Descripción derecha) -->
         <section id="concurso-detail-section" class="stage-detail-section">
             <div class="container">
                 <div class="stage-nav-tabs">
@@ -113,24 +113,44 @@
                     <button type="button" class="stage-tab-btn" data-concurso-stage="planos">PLANOS</button>
                 </div>
 
-                <div class="stage-narrative-header">
-                    <div class="stage-narrative-main">
-                        <span class="stage-badge-label" id="concursoBadgeLabel">IDEA FUERZA · CONCEPTO DE CONCURSO</span>
+                <div class="stage-detail-grid">
+                    <!-- Left Column: Single Image Carousel (Click opens gallery, arrows pass slide) -->
+                    <div class="stage-gallery-col">
+                        <div class="single-carousel-gallery" id="concursoCarouselGallery"></div>
+
+                        <div class="stage-gallery-footer">
+                            <div class="stage-social-share">
+                                <a href="https://www.tiktok.com/@mentepropia.ai?_r=1&_t=ZS-9ApUSbqWD1Y" target="_blank" rel="noopener noreferrer" title="TikTok"><i class="fab fa-tiktok"></i></a>
+                                <a href="https://www.facebook.com/mentepropiaai/?locale=es_LA" target="_blank" rel="noopener noreferrer" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                                <a href="https://www.instagram.com/mentepropia.ai/" target="_blank" rel="noopener noreferrer" title="Instagram"><i class="fab fa-instagram"></i></a>
+                                <a href="https://wa.me/59165117503" target="_blank" rel="noopener noreferrer" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                            </div>
+                            <span class="stage-gallery-tagline" id="concursoSlideTagline">DEL INTERIOR A LO EXTERIOR</span>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Title, Subtitle & Description -->
+                    <div class="stage-info-col">
                         <h2 class="stage-title" id="concursoTitle">PARQUE URBANO NUBE</h2>
-                        <p class="stage-narrative-desc" id="concursoDesc"></p>
-                    </div>
-                </div>
+                        <p class="stage-subtitle-line" id="concursoBadgeLabel">IDEA FUERZA</p>
 
-                <div class="square-mosaic-gallery" id="concursoSquareMosaicGallery"></div>
+                        <div class="stage-info-block">
+                            <h4 class="stage-block-title">DESCRIPCIÓN</h4>
+                            <p class="stage-block-text stage-narrative-desc" id="concursoDesc"></p>
+                        </div>
 
-                <div class="stage-gallery-footer">
-                    <div class="stage-social-share">
-                        <a href="https://www.facebook.com/mentepropiaai/?locale=es_LA" target="_blank" rel="noopener noreferrer" title="Facebook"><i class="fab fa-facebook-f"></i></a>
-                        <a href="https://www.instagram.com/mentepropia.ai/" target="_blank" rel="noopener noreferrer" title="Instagram"><i class="fab fa-instagram"></i></a>
-                        <a href="https://wa.me/59165117503" target="_blank" rel="noopener noreferrer" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-                        <a href="https://www.tiktok.com/@mentepropia.ai?_r=1&_t=ZS-9ApUSbqWD1Y" target="_blank" rel="noopener noreferrer" title="TikTok"><i class="fab fa-tiktok"></i></a>
+                        <div class="stage-info-block">
+                            <h4 class="stage-block-title">DETALLES</h4>
+                            <div class="tech-item">
+                                <span class="tech-item-label">Edición / Lugar:</span>
+                                <span class="tech-item-val" id="concursoMetaInfo">2025 | SC</span>
+                            </div>
+                            <div class="tech-item">
+                                <span class="tech-item-label">Arquitectura:</span>
+                                <span class="tech-item-val">ARQELA</span>
+                            </div>
+                        </div>
                     </div>
-                    <span class="stage-gallery-count" id="concursoGalleryCount"></span>
                 </div>
             </div>
         </section>

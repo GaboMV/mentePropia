@@ -111,7 +111,7 @@
             </div>
         </div>
 
-        <!-- Dynamic In-Page Stage Detail Section (3 Unified Views: Idea Fuerza, Área Técnica, El Proyecto) -->
+        <!-- Dynamic In-Page Stage Detail Section (2-Column Editorial Layout: 1 Image Carousel Left + Description/Specs Right) -->
         <section id="stage-detail-section" class="stage-detail-section">
             <div class="container">
                 <!-- 3 Stage Tabs Navigation -->
@@ -121,89 +121,97 @@
                     <button type="button" class="stage-tab-btn active" data-stage="el-proyecto">EL PROYECTO</button>
                 </div>
 
-                <!-- Dynamic Stage Narrative Header (Short / Technical / Poetic) -->
-                <div class="stage-narrative-header" id="stageNarrativeHeader">
-                    <div class="stage-narrative-main">
-                        <span class="stage-badge-label" id="stageBadgeLabel">EL PROYECTO · RENDERS UNIFICADOS</span>
+                <div class="stage-detail-grid">
+                    <!-- Left Column: Single Image Carousel (Click opens gallery, arrows pass slide) -->
+                    <div class="stage-gallery-col">
+                        <div class="single-carousel-gallery" id="stageCarouselGallery"></div>
+
+                        <div class="stage-gallery-footer">
+                            <div class="stage-social-share">
+                                <a href="https://www.tiktok.com/@mentepropia.ai?_r=1&_t=ZS-9ApUSbqWD1Y" target="_blank" rel="noopener noreferrer" title="TikTok"><i class="fab fa-tiktok"></i></a>
+                                <a href="https://www.facebook.com/mentepropiaai/?locale=es_LA" target="_blank" rel="noopener noreferrer" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                                <a href="https://www.instagram.com/mentepropia.ai/" target="_blank" rel="noopener noreferrer" title="Instagram"><i class="fab fa-instagram"></i></a>
+                                <a href="https://wa.me/59165117503" target="_blank" rel="noopener noreferrer" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                            </div>
+                            <span class="stage-gallery-tagline" id="stageSlideTagline">DEL INTERIOR A LO EXTERIOR</span>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Title, Subtitle, Description & Technical Sheet (when Área Técnica) -->
+                    <div class="stage-info-col">
                         <h2 class="stage-title" id="stageProjectTitle">Zdenka</h2>
-                        <p class="stage-narrative-desc" id="stageNarrativeDesc"></p>
-                    </div>
-                    <div class="stage-tech-highlights" id="stageTechHighlights" style="display:none;">
-                        <div class="tech-highlight-pill"><strong>Lugar:</strong> <span id="techLugar">La Paz, Bolivia</span></div>
-                        <div class="tech-highlight-pill"><strong>Vistas:</strong> <span id="techVistas">Orientación solar Norte-Este y visuales abiertas</span></div>
-                        <div class="tech-highlight-pill"><strong>Planos:</strong> <span id="techPlanosResumen">Plantas, cortes bioclimáticos y elevaciones</span></div>
-                    </div>
-                </div>
+                        <p class="stage-subtitle-line" id="stageBadgeLabel">EL PROYECTO</p>
 
-                <!-- Reusable Square + Mosaic Gallery Component (Shared across all 3 views) -->
-                <div class="square-mosaic-gallery" id="stageSquareMosaicGallery"></div>
-
-                <!-- Stage Footer / Social Share under Gallery -->
-                <div class="stage-gallery-footer">
-                    <div class="stage-social-share">
-                        <a href="https://www.facebook.com/mentepropiaai/?locale=es_LA" target="_blank" rel="noopener noreferrer" title="Facebook"><i class="fab fa-facebook-f"></i></a>
-                        <a href="https://www.instagram.com/mentepropia.ai/" target="_blank" rel="noopener noreferrer" title="Instagram"><i class="fab fa-instagram"></i></a>
-                        <a href="https://wa.me/59165117503" target="_blank" rel="noopener noreferrer" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-                        <a href="https://www.tiktok.com/@mentepropia.ai?_r=1&_t=ZS-9ApUSbqWD1Y" target="_blank" rel="noopener noreferrer" title="TikTok"><i class="fab fa-tiktok"></i></a>
-                    </div>
-                    <span class="stage-gallery-count" id="stageGalleryCount"></span>
-                </div>
-
-                <!-- Ficha Técnica Completa (Conservada exactamente para Área Técnica) -->
-                <div class="stage-ficha-tecnica-panel" id="stageFichaTecnicaPanel">
-                    <div class="stage-info-divider"></div>
-                    <div class="ficha-tecnica-columns">
                         <div class="stage-info-block">
-                            <h4 class="stage-block-title">PREMIOS Y MENCIONES</h4>
-                            <p class="stage-block-text" id="stagePremiosText">1er Lugar en la IX Bienal Internacional de Santa Cruz: en la categoría "Proyecto" - 2024</p>
+                            <h4 class="stage-block-title">DESCRIPCIÓN</h4>
+                            <p class="stage-block-text stage-narrative-desc" id="stageNarrativeDesc"></p>
                         </div>
 
-                        <div class="stage-info-block">
-                            <h4 class="stage-block-title">FICHA TÉCNICA</h4>
-                            <div class="tech-item">
-                                <span class="tech-item-label">Área del terreno:</span>
-                                <span class="tech-item-val" id="techTerreno">1600 m2</span>
+                        <!-- Ficha Técnica y Equipo (en Área Técnica, apilado verticalmente como en el diseño editorial) -->
+                        <div class="stage-ficha-tecnica-panel" id="stageFichaTecnicaPanel">
+                            <div class="stage-info-block">
+                                <h4 class="stage-block-title">FICHA TÉCNICA</h4>
+                                <div class="tech-item">
+                                    <span class="tech-item-label">Lugar:</span>
+                                    <span class="tech-item-val" id="techLugar">La Paz, Bolivia</span>
+                                </div>
+                                <div class="tech-item">
+                                    <span class="tech-item-label">Vistas:</span>
+                                    <span class="tech-item-val" id="techVistas">Orientación solar Norte-Este y visuales abiertas</span>
+                                </div>
+                                <div class="tech-item">
+                                    <span class="tech-item-label">Planos:</span>
+                                    <span class="tech-item-val" id="techPlanosResumen">Plantas arquitectónicas, cortes bioclimáticos y elevaciones</span>
+                                </div>
+                                <div class="tech-item">
+                                    <span class="tech-item-label">Área del terreno:</span>
+                                    <span class="tech-item-val" id="techTerreno">1600 m²</span>
+                                </div>
+                                <div class="tech-item">
+                                    <span class="tech-item-label">Área Construida:</span>
+                                    <span class="tech-item-val" id="techConstruida">654,17 m²</span>
+                                </div>
+                                <div class="tech-item">
+                                    <span class="tech-item-label">Superficie Cubierta:</span>
+                                    <span class="tech-item-val" id="techCubierta">391,57 m²</span>
+                                </div>
+                                <div class="tech-item">
+                                    <span class="tech-item-label">Inicio:</span>
+                                    <span class="tech-item-val" id="techInicio">2022</span>
+                                </div>
+                                <div class="tech-item">
+                                    <span class="tech-item-label">Conclusión:</span>
+                                    <span class="tech-item-val" id="techConclusion">2025</span>
+                                </div>
                             </div>
-                            <div class="tech-item">
-                                <span class="tech-item-label">Área Construida:</span>
-                                <span class="tech-item-val" id="techConstruida">654,17 m2</span>
-                            </div>
-                            <div class="tech-item">
-                                <span class="tech-item-label">Superficie Cubierta:</span>
-                                <span class="tech-item-val" id="techCubierta">391,57 m2</span>
-                            </div>
-                            <div class="tech-item">
-                                <span class="tech-item-label">Inicio:</span>
-                                <span class="tech-item-val" id="techInicio">2022</span>
-                            </div>
-                            <div class="tech-item">
-                                <span class="tech-item-label">Conclusión:</span>
-                                <span class="tech-item-val" id="techConclusion">2025</span>
-                            </div>
-                        </div>
 
-                        <div class="stage-info-block">
-                            <h4 class="stage-block-title">EQUIPO</h4>
-                            <div class="tech-item">
-                                <span class="tech-item-label">Arquitectura:</span>
-                                <span class="tech-item-val">Mente Propia</span>
-                            </div>
-                            <div class="tech-item team-list-block">
-                                <span class="tech-item-label">Equipo:</span>
-                                <span class="tech-item-val">
-                                    Arq. Sebastián Fernández de Córdova<br>
-                                    Arq. Erika Peinado Vaca Diez<br>
-                                    Arq. Mariano Donoso Rea<br>
-                                    Arq. Carolina Souto<br>
-                                    Arq. Estefani Mendoza<br><br>
-                                    Ing. Luis El-Hage<br>
-                                    Ing. Carolina Chávez<br>
-                                    Ing. Cristhian Balladares
-                                </span>
-                            </div>
-                            <div class="tech-item mt-1">
-                                <span class="tech-item-label">Estructura:</span>
-                                <span class="tech-item-val">Ing. Fernando Aragón Suárez</span>
+                            <div class="stage-info-block">
+                                <h4 class="stage-block-title">EQUIPO</h4>
+                                <div class="tech-item">
+                                    <span class="tech-item-label">Arquitectura:</span>
+                                    <span class="tech-item-val">ARQELA</span>
+                                </div>
+                                <div class="tech-item team-list-block">
+                                    <span class="tech-item-label">Equipo:</span>
+                                    <span class="tech-item-val">
+                                        Arq. Sebastián Fernández de Córdova<br>
+                                        Arq. Erika Peinado Vaca Diez<br>
+                                        Arq. Mariano Donoso Rea<br>
+                                        Arq. Carolina Souto<br>
+                                        Arq. Estefani Mendoza<br><br>
+                                        Ing. Luis El-Hage<br>
+                                        Ing. Carolina Chávez<br>
+                                        Ing. Cristhian Balladares
+                                    </span>
+                                </div>
+                                <div class="tech-item">
+                                    <span class="tech-item-label">Estructura:</span>
+                                    <span class="tech-item-val">Ing. Fernando Aragón Suárez</span>
+                                </div>
+                                <div class="tech-item">
+                                    <span class="tech-item-label">Premios y menciones:</span>
+                                    <span class="tech-item-val" id="stagePremiosText">1er Lugar en la IX Bienal Internacional de Santa Cruz: en la categoría "Proyecto" - 2024</span>
+                                </div>
                             </div>
                         </div>
                     </div>
